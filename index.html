@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visit Chamonix Mont Blanc — Your Alpine Guide</title>
-  <meta name="description" content="Your ultimate guide to Chamonix Mont Blanc. Hotels, restaurants, sports, experiences and everything in between." />
+  <title>Visit Chamonix Mont Blanc — Hotels, Restaurants, Things to Do & Hikes</title>
+  <meta name="description" content="Free guide to Chamonix Mont Blanc: hotels, B&Bs, where to eat, winter and summer activities, hikes, day trips, things to do with kids and the history of Mont Blanc." />
   <meta property="og:title" content="Visit Chamonix Mont Blanc" />
-  <meta property="og:description" content="Hotels, restaurants, sports, experiences — the reference for Chamonix." />
+  <meta property="og:description" content="Hotels, B&Bs, restaurants, activities, hikes and day trips — the free guide to Chamonix Mont Blanc." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏔️</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -954,38 +955,216 @@
       .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
       footer { padding: 2rem 1.5rem; }
     }
+
+    /* ── GUIDE SECTIONS (2026 static guide) ── */
+    .sec { padding: 5.5rem 3rem; }
+    .sec.alt { background: var(--off); }
+    .sec-inner { max-width: 1300px; margin: 0 auto; }
+    .sec-lead { font-size: 1rem; color: var(--warm); line-height: 1.8; max-width: 760px; margin: -1.8rem 0 2.5rem; }
+    .muted { color: var(--warm); }
+    .small { font-size: 0.8rem; color: var(--warm); line-height: 1.5; }
+    .sub-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin: 3rem 0 1.2rem; }
+    .sub-title em { font-style: italic; color: var(--alpine); }
+    .sub-title .pill { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; background: var(--cream); color: var(--alpine); padding: .3rem .7rem; border-radius: 100px; vertical-align: middle; margin-left: .5rem; }
+    .card-link { display: inline-block; margin-top: .7rem; font-size: .78rem; font-weight: 500; color: var(--sky); text-decoration: none; }
+    .card-link:hover { color: var(--alpine); }
+    .btn.sm { padding: .6rem 1.1rem; font-size: .78rem; }
+
+    /* nav mobile */
+    .nav-toggle { display: none; background: none; border: 1px solid var(--sand); border-radius: 100px; padding: .45rem .9rem; font: 500 .8rem 'DM Sans', sans-serif; color: var(--dark); cursor: pointer; }
+    .nav-links a.nav-ig { color: var(--alpine); font-weight: 500; }
+
+    /* season badge in hero */
+    .hero-badge.season::before { background: var(--sky); }
+
+    /* instagram profile card */
+    .ig-profile { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; padding: 2rem 2.2rem; margin-bottom: 2.5rem; }
+    .ig-avatar { width: 96px; height: 96px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34); }
+    .ig-avatar span { display: flex; width: 100%; height: 100%; border-radius: 50%; background: var(--alpine); align-items: center; justify-content: center; font-size: 2.6rem; border: 3px solid var(--dark); }
+    .ig-name { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; }
+    .ig-name small { display: block; font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 400; color: var(--glacier); letter-spacing: .02em; margin-top: .2rem; }
+    .ig-bio { font-size: .92rem; color: var(--sand); line-height: 1.7; margin-top: .8rem; max-width: 620px; }
+    .ig-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
+    .ig-tags span { font-size: .72rem; color: var(--glacier); border: 1px solid rgba(168,197,216,.35); padding: .25rem .7rem; border-radius: 100px; }
+    .ig-tile-label { position: absolute; left: .8rem; bottom: .7rem; font-size: .7rem; font-weight: 500; color: #fff; letter-spacing: .05em; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+
+    /* chips */
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.8rem; }
+    .chip { border: 1px solid var(--sand); background: var(--white); color: var(--dark); border-radius: 100px; padding: .5rem 1rem; font: 400 .8rem 'DM Sans', sans-serif; cursor: pointer; transition: all .2s; }
+    .chip:hover { border-color: var(--sky); }
+    .chip.on { background: var(--alpine); border-color: var(--alpine); color: var(--white); }
+
+    /* hotels */
+    .h-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+    .h-card { background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem 1.3rem 1.1rem; display: flex; flex-direction: column; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .h-card:hover { border-color: var(--glacier); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(74,127,165,.1); }
+    .h-card[hidden] { display: none; }
+    .h-top { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+    .h-top h4, .d-card h4, .q-col h4, .a-card h4, .i-card h4, .hk-card h4, .t-row h4, .tl-item h4, .info-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+    .stars { color: var(--gold); font-size: .8rem; letter-spacing: .05em; white-space: nowrap; }
+    .h-area { font-size: .75rem; color: var(--sky); margin: .35rem 0 .5rem; }
+    .h-note { font-size: .83rem; color: var(--warm); line-height: 1.5; flex: 1; }
+    .h-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--cream); font-size: .78rem; }
+    .h-foot a { color: var(--sky); text-decoration: none; font-weight: 500; margin-left: auto; }
+    .price { font-weight: 500; color: var(--alpine); }
+    .note-box { margin-top: 1.5rem; font-size: .8rem; color: var(--warm); background: var(--off); border-radius: 12px; padding: 1rem 1.2rem; line-height: 1.6; }
+    .sec.alt .note-box { background: var(--white); }
+
+    /* b&b */
+    .b-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .b-box { background: var(--white); border-radius: 20px; padding: 1.6rem 1.8rem; border: 1px solid var(--cream); }
+    .b-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .b-row { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--cream); font-size: .88rem; }
+    .b-row:last-child { border-bottom: none; }
+    .b-row a { color: var(--sky); text-decoration: none; font-size: .78rem; font-weight: 500; white-space: nowrap; }
+    .tag-off { font-size: .62rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--alpine); background: #e3eee9; padding: .15rem .5rem; border-radius: 100px; margin-left: .3rem; }
+    .b-search { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+
+    /* dining */
+    .d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .d-card { background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem; font-size: .85rem; color: var(--dark); line-height: 1.55; }
+    .d-card p { margin-top: .3rem; }
+    .d-card .h-area { margin: .3rem 0 .2rem; }
+    .hours { font-size: .78rem; font-weight: 500; color: var(--alpine); margin-top: .6rem !important; }
+    .hours.muted { font-weight: 400; color: var(--warm); }
+    .price-band { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: .75rem; font-weight: 500; color: var(--gold); margin-left: .4rem; letter-spacing: .1em; }
+    .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.2rem; }
+    .q-col { background: var(--white); border-radius: 18px; padding: 1.4rem 1.5rem; border: 1px solid var(--cream); }
+    .q-col h4 { margin-bottom: .6rem; }
+    .q-col ul { list-style: none; }
+    .q-col li { padding: .55rem 0; border-bottom: 1px dashed var(--cream); font-size: .86rem; line-height: 1.4; }
+    .q-col li:last-child { border-bottom: none; }
+    .q-col li a { color: var(--dark); text-decoration: none; }
+    .q-col li a:hover strong { color: var(--sky); }
+
+    /* season tabs + activities */
+    .tabs { display: inline-flex; background: var(--cream); border-radius: 100px; padding: .3rem; margin-bottom: 2rem; }
+    .tab { border: none; background: none; font: 500 .85rem 'DM Sans', sans-serif; padding: .7rem 1.4rem; border-radius: 100px; cursor: pointer; color: var(--warm); }
+    .tab.on { background: var(--white); color: var(--dark); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .panel[hidden] { display: none; }
+    .a-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem; }
+    .a-card { display: flex; gap: 1rem; background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem; font-size: .85rem; line-height: 1.6; color: var(--dark); }
+    .a-icon { font-size: 1.8rem; line-height: 1; }
+    .a-head { display: flex; justify-content: space-between; gap: .6rem; align-items: flex-start; margin-bottom: .3rem; }
+    .kid { flex-shrink: 0; font-size: .68rem; font-weight: 500; padding: .22rem .6rem; border-radius: 100px; white-space: nowrap; }
+    .k-all { background: #e3eee9; color: var(--alpine); }
+    .k-ok { background: #e6f0f6; color: var(--sky); }
+    .k-mid { background: #f6efdc; color: #8a6d1f; }
+    .k-no { background: #f3e3dd; color: #8a3a2a; }
+    .legend { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: .78rem; color: var(--warm); margin-bottom: 1.5rem; }
+
+    /* iconic */
+    .i-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .i-card { position: relative; border-radius: 20px; padding: 1.6rem; color: var(--white); font-size: .85rem; line-height: 1.6; overflow: hidden; }
+    .i-card:nth-child(6n+1) { background: linear-gradient(160deg, #6a9abf 0%, #2a5a7a 100%); }
+    .i-card:nth-child(6n+2) { background: linear-gradient(160deg, #5a9e8a 0%, #2a5a48 100%); }
+    .i-card:nth-child(6n+3) { background: linear-gradient(160deg, #8aa4c0 0%, #3a4a6a 100%); }
+    .i-card:nth-child(6n+4) { background: linear-gradient(160deg, #c89878 0%, #8a5840 100%); }
+    .i-card:nth-child(6n+5) { background: linear-gradient(160deg, #9a7a9a 0%, #4a3a5a 100%); }
+    .i-card:nth-child(6n+6) { background: linear-gradient(160deg, #7aa08a 0%, #3a5a4a 100%); }
+    .i-alt { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; opacity: .16; position: absolute; right: 1.2rem; bottom: .2rem; pointer-events: none; }
+    .i-card > *:not(.i-alt) { position: relative; }
+    .i-card h4 { font-size: 1.35rem !important; margin-bottom: .4rem; }
+    .i-kids { font-size: .75rem; font-weight: 500; background: rgba(255,255,255,.18); display: inline-block; padding: .25rem .7rem; border-radius: 100px; margin-bottom: .8rem; }
+    .i-card .card-link { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* kids */
+    .kids-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: start; }
+    .kids-list { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .kid-item { background: var(--white); border-radius: 14px; padding: 1rem 1.1rem; border: 1px solid var(--cream); font-size: .83rem; line-height: 1.5; }
+    .kid-item strong { display: block; font-family: 'Playfair Display', serif; font-size: .98rem; margin-bottom: .2rem; }
+    .kid-item .kid { margin-top: .5rem; display: inline-block; }
+    .tips { background: var(--alpine); color: var(--white); border-radius: 20px; padding: 1.8rem; }
+    .tips h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+    .tips li { font-size: .86rem; line-height: 1.6; margin: 0 0 .8rem 1.1rem; color: #e6efe9; }
+
+    /* hikes */
+    .hk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+    .hk-card { background: var(--white); border-radius: 16px; padding: 1.3rem; border: 1px solid var(--cream); font-size: .85rem; line-height: 1.6; }
+    .hk-top { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+    .hk-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; font-size: .75rem; color: var(--warm); margin: .5rem 0 .6rem; }
+    .lvl { font-size: .66rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 100px; }
+    .l-easy { background: #e3eee9; color: var(--alpine); }
+    .l-mod { background: #f6efdc; color: #8a6d1f; }
+    .l-hard { background: #f3e3dd; color: #8a3a2a; }
+
+    /* trips */
+    .t-list { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
+    .t-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 1rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--cream); font-size: .85rem; line-height: 1.55; }
+    .t-row p { color: var(--warm); margin-top: .2rem; }
+    .t-time { font-weight: 500; color: var(--alpine); font-size: .82rem; }
+
+    /* history */
+    .tl { position: relative; max-width: 860px; }
+    .tl::before { content: ''; position: absolute; left: 74px; top: .4rem; bottom: .4rem; width: 1px; background: var(--sand); }
+    .tl-item { display: grid; grid-template-columns: 60px 1fr; gap: 2.2rem; padding: .9rem 0; position: relative; font-size: .9rem; line-height: 1.65; }
+    .tl-item::before { content: ''; position: absolute; left: 70px; top: 1.35rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .tl-year { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--alpine); padding-top: .1rem; }
+    .tl-item p { color: var(--warm); }
+
+    /* practical */
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .info-card { background: var(--white); border-radius: 16px; padding: 1.4rem; border: 1px solid var(--cream); font-size: .84rem; line-height: 1.65; }
+    .info-card h4 { margin-bottom: .5rem; }
+    .info-card .ic { font-size: 1.6rem; display: block; margin-bottom: .6rem; }
+    .info-card a { color: var(--sky); }
+
+    .disclaimer { max-width: 1300px; margin: 0 auto 2rem; font-size: .75rem; color: var(--warm); line-height: 1.6; }
+
+    @media (max-width: 1024px) {
+      .i-grid { grid-template-columns: 1fr 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .kids-wrap, .b-wrap { grid-template-columns: 1fr; }
+      .t-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sec { padding: 3.5rem 1.5rem; }
+      .nav-toggle { display: inline-block; }
+      .nav-links.open { display: flex; flex-direction: column; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; background: rgba(255,255,255,.98); padding: 1.5rem; border-bottom: 1px solid var(--cream); }
+      nav.menu-open { background: #fff; }
+      .ig-profile { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .ig-tags { justify-content: center; }
+      .a-grid, .hk-grid { grid-template-columns: 1fr; }
+      .i-grid, .info-grid, .kids-list { grid-template-columns: 1fr; }
+      .t-row { grid-template-columns: 1fr; gap: .3rem; }
+      .tl::before { left: 54px; }
+      .tl-item { grid-template-columns: 44px 1fr; gap: 1.6rem; }
+      .tl-item::before { left: 50px; }
+      .tabs { display: flex; }
+      .hero-content { background: linear-gradient(to top, rgba(255,255,255,.82) 55%, rgba(255,255,255,0)); padding-top: 3rem; }
+      .hero-sub { color: #5a4e42; }
+      .ig-grid .ig-tile:nth-child(5) { display: none; }
+      .tab { flex: 1; padding: .7rem .6rem; }
+    }
   </style>
 </head>
 <body>
 
   <!-- NAV -->
   <nav id="nav">
-    <a class="nav-logo" href="#">
+    <a class="nav-logo" href="#home">
       <span class="nav-logo-top">Visit</span>
       <span class="nav-logo-main">Chamonix Mont Blanc</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#experiences">Experiences</a></li>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">Menu ☰</button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#stay">Stay</a></li>
-      <li><a href="#eat">Eat & Drink</a></li>
-      <li><a href="#sports">Sports</a></li>
-      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      <li><a href="#eat">Eat</a></li>
+      <li><a href="#do">Things to do</a></li>
+      <li><a href="#kids">With kids</a></li>
+      <li><a href="#hikes">Hikes</a></li>
+      <li><a href="#trips">Day trips</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener" class="nav-cta">📸 Follow us</a></li>
     </ul>
   </nav>
 
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-bg"></div>
-
-    <!-- Geometric mountain illustration -->
     <div class="hero-illustration">
       <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
-        <!-- sky gradient -->
         <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#d4e8f5" stop-opacity="0.8"/>
-            <stop offset="100%" stop-color="#e8f4fc" stop-opacity="0.2"/>
-          </linearGradient>
           <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
             <stop offset="100%" stop-color="#d4e8f5" stop-opacity="0.6"/>
@@ -999,40 +1178,21 @@
             <stop offset="100%" stop-color="#2a4a38"/>
           </linearGradient>
         </defs>
-
-        <!-- distant mountains -->
         <polygon points="200,600 400,200 600,600" fill="#c8d8e8" opacity="0.5"/>
         <polygon points="500,600 750,150 1000,600" fill="#b8ccd8" opacity="0.6"/>
         <polygon points="900,600 1100,250 1300,600" fill="#c0d0dc" opacity="0.5"/>
-
-        <!-- Mont Blanc main peak -->
         <polygon points="580,580 720,80 860,580" fill="url(#rockGrad)"/>
-        <!-- snow cap -->
         <polygon points="640,300 720,80 800,300 760,280 720,150 680,280" fill="url(#snowGrad)"/>
-
-        <!-- left peak -->
         <polygon points="300,600 450,180 600,600" fill="#7a8a9a" opacity="0.8"/>
         <polygon points="370,350 450,180 530,350 500,330 450,230 400,330" fill="white" opacity="0.7"/>
-
-        <!-- right peak -->
         <polygon points="840,600 980,220 1120,600" fill="#8a9aaa" opacity="0.75"/>
         <polygon points="910,370 980,220 1050,370 1020,350 980,270 940,350" fill="white" opacity="0.65"/>
-
-        <!-- glacier -->
         <path d="M650,350 Q720,400 790,350 Q770,450 750,500 Q720,520 690,500 Q670,450 650,350Z" fill="white" opacity="0.4"/>
-
-        <!-- forest -->
         <path d="M0,900 Q100,750 200,800 Q300,750 400,780 Q500,750 600,800 Q660,780 680,600 Q700,780 720,800 Q800,760 900,790 Q1000,760 1100,790 Q1200,760 1300,780 Q1380,760 1440,800 L1440,900Z" fill="url(#forestGrad)"/>
-
-        <!-- foreground meadow -->
         <path d="M0,900 Q200,860 400,875 Q600,890 800,865 Q1000,840 1200,870 Q1350,885 1440,865 L1440,900Z" fill="#5a8a4a" opacity="0.6"/>
-
-        <!-- sun/light rays -->
         <circle cx="1200" cy="100" r="60" fill="#fff8e0" opacity="0.4"/>
         <circle cx="1200" cy="100" r="90" fill="#fff8e0" opacity="0.15"/>
         <circle cx="1200" cy="100" r="120" fill="#fff8e0" opacity="0.08"/>
-
-        <!-- clouds -->
         <ellipse cx="300" cy="180" rx="80" ry="25" fill="white" opacity="0.6"/>
         <ellipse cx="360" cy="165" rx="60" ry="20" fill="white" opacity="0.5"/>
         <ellipse cx="1100" cy="140" rx="70" ry="22" fill="white" opacity="0.5"/>
@@ -1041,210 +1201,674 @@
     </div>
 
     <div class="hero-content">
-      <div class="hero-badge">Your Alpine Reference · Est. 2024</div>
+      <div class="hero-badge season">Winter 2026–27 · Guide updated December 2026</div>
       <h1 class="hero-title">
-        <span class="small">Welcome to</span>
+        <span class="small">The free guide to</span>
         Chamonix<span style="display:block; font-style:italic; color:var(--alpine);">Mont Blanc</span>
       </h1>
-      <p class="hero-sub">Hotels, restaurants, sports, adventures and hidden gems. Everything you need to make your Chamonix experience unforgettable.</p>
+      <p class="hero-sub">Where to sleep, where to eat tonight, what to do this season, the best hikes, day trips and the story of Mont Blanc — all on one page, with what works for kids.</p>
       <div class="hero-actions">
-        <a href="#experiences" class="btn btn-dark">Explore Chamonix ↓</a>
-        <a href="https://instagram.com/visitchamonix" target="_blank" class="btn btn-ghost">📸 @visitchamonix</a>
+        <a href="#stay" class="btn btn-dark">Plan your trip ↓</a>
+        <a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener" class="btn btn-ghost">📸 @visitchamonix</a>
       </div>
     </div>
 
     <div class="hero-stats">
-      <div class="stat-pill">
-        <div class="stat-pill-num">4,808m</div>
-        <div class="stat-pill-label">Mont Blanc</div>
-      </div>
-      <div class="stat-pill">
-        <div class="stat-pill-num">300+</div>
-        <div class="stat-pill-label">Days of sun/year</div>
-      </div>
-      <div class="stat-pill">
-        <div class="stat-pill-num">∞</div>
-        <div class="stat-pill-label">Adventures</div>
-      </div>
+      <div class="stat-pill"><div class="stat-pill-num">4,808 m</div><div class="stat-pill-label">Mont Blanc</div></div>
+      <div class="stat-pill"><div class="stat-pill-num">1786</div><div class="stat-pill-label">First ascent</div></div>
+      <div class="stat-pill"><div class="stat-pill-num">1924</div><div class="stat-pill-label">1st Winter Olympics</div></div>
     </div>
 
-    <div class="scroll-down">
-      <div class="scroll-down-line"></div>
-      <span>Scroll</span>
-    </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="categories" id="experiences">
-    <div class="categories-inner reveal">
-      <p class="section-eyebrow">What are you looking for?</p>
-      <h2 class="section-title">Discover <em>everything</em><br>Chamonix has to offer</h2>
-      <div class="cat-grid">
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🏔️</span>
-          <div class="cat-name">Mountains</div>
-          <div class="cat-desc">Hikes, summits & alpine routes</div>
-        </a>
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🎿</span>
-          <div class="cat-name">Ski & Snow</div>
-          <div class="cat-desc">Slopes, freeride & winter sports</div>
-        </a>
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🏨</span>
-          <div class="cat-name">Hotels</div>
-          <div class="cat-desc">From cozy chalets to luxury stays</div>
-        </a>
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🍽️</span>
-          <div class="cat-name">Restaurants</div>
-          <div class="cat-desc">Alpine cuisine & fine dining</div>
-        </a>
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🧗</span>
-          <div class="cat-name">Adventures</div>
-          <div class="cat-desc">Climbing, via ferrata & more</div>
-        </a>
-        <a href="#" class="cat-card">
-          <span class="cat-icon">🛍️</span>
-          <div class="cat-name">Shopping</div>
-          <div class="cat-desc">Gear, boutiques & local brands</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED EXPERIENCES -->
-  <section class="featured" id="sports">
-    <div class="featured-header reveal">
-      <div>
-        <p class="section-eyebrow">Top Picks</p>
-        <h2 class="section-title">Must-do <em>experiences</em></h2>
-      </div>
-      <a href="#" class="link-more">See all experiences →</a>
-    </div>
-    <div class="experience-grid reveal">
-      <div class="exp-card">
-        <div class="exp-card-img">
-          <div class="exp-gradient">
-            <span class="exp-icon-large">🏔️</span>
-          </div>
-        </div>
-        <div class="exp-card-body">
-          <p class="exp-tag">Iconic Experience</p>
-          <h3 class="exp-title">Aiguille du Midi — Top of Europe</h3>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="exp-card-img">
-          <div class="exp-gradient">
-            <span class="exp-icon-large">🧊</span>
-          </div>
-        </div>
-        <div class="exp-card-body">
-          <p class="exp-tag">Adventure</p>
-          <h3 class="exp-title">Mer de Glace Glacier</h3>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="exp-card-img">
-          <div class="exp-gradient">
-            <span class="exp-icon-large">🏃</span>
-          </div>
-        </div>
-        <div class="exp-card-body">
-          <p class="exp-tag">Trail Running</p>
-          <h3 class="exp-title">UTMB — The World's Greatest Race</h3>
-        </div>
-      </div>
-    </div>
+    <div class="scroll-down"><div class="scroll-down-line"></div><span>Scroll</span></div>
   </section>
 
   <!-- INSTAGRAM -->
-  <section class="instagram-section" id="stay">
+  <section class="instagram-section" id="instagram">
     <div class="instagram-inner">
-      <div class="instagram-header reveal">
+      <div class="ig-profile reveal">
+        <div class="ig-avatar"><span>🏔️</span></div>
         <div>
-          <p class="section-eyebrow">Instagram</p>
-          <h2 class="section-title">Daily inspiration<br>from <em>the Alps</em></h2>
+          <div class="ig-name">@visitchamonix<small>Visit Chamonix Mont Blanc · Travel guide</small></div>
+          <p class="ig-bio">Every day, the best of Chamonix and the Mont Blanc valley: snow and lift updates, hidden trails, where to eat, sunsets over the Aiguilles and the people who make this valley special. Follow us and tag your photos — we share our favourites.</p>
+          <div class="ig-tags"><span>#visitchamonix</span><span>#chamonix</span><span>#montblanc</span><span>#chamonixmontblanc</span></div>
         </div>
-        <a href="https://instagram.com/visitchamonix" target="_blank" class="btn btn-white">Follow @visitchamonix</a>
+        <a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener" class="btn btn-white">Follow on Instagram ↗</a>
       </div>
       <div class="ig-grid reveal">
-        <div class="ig-tile">
-          <div class="ig-tile-icon">🏔️</div>
-          <div class="ig-tile-overlay">❤️</div>
-        </div>
-        <div class="ig-tile">
-          <div class="ig-tile-icon">🎿</div>
-          <div class="ig-tile-overlay">❤️</div>
-        </div>
-        <div class="ig-tile">
-          <div class="ig-tile-icon">🌅</div>
-          <div class="ig-tile-overlay">❤️</div>
-        </div>
-        <div class="ig-tile">
-          <div class="ig-tile-icon">🍷</div>
-          <div class="ig-tile-overlay">❤️</div>
-        </div>
-        <div class="ig-tile">
-          <div class="ig-tile-icon">🧗</div>
-          <div class="ig-tile-overlay">❤️</div>
-        </div>
-      </div>
-      <div class="ig-cta reveal">
-        <p class="ig-handle">@visitchamonix</p>
-        <p class="ig-desc">Every day, the best of Chamonix Mont Blanc on Instagram.</p>
-        <a href="https://instagram.com/visitchamonix" target="_blank" class="btn btn-white">Open Instagram</a>
+        <a class="ig-tile" href="https://instagram.com/visitchamonix" target="_blank" rel="noopener"><div class="ig-tile-icon">🏔️</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Summits</span></a>
+        <a class="ig-tile" href="https://instagram.com/visitchamonix" target="_blank" rel="noopener"><div class="ig-tile-icon">🎿</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Snow report</span></a>
+        <a class="ig-tile" href="https://instagram.com/visitchamonix" target="_blank" rel="noopener"><div class="ig-tile-icon">🌅</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Sunsets</span></a>
+        <a class="ig-tile" href="https://instagram.com/visitchamonix" target="_blank" rel="noopener"><div class="ig-tile-icon">🧀</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Where to eat</span></a>
+        <a class="ig-tile" href="https://instagram.com/visitchamonix" target="_blank" rel="noopener"><div class="ig-tile-icon">🧗</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Adventures</span></a>
       </div>
     </div>
   </section>
 
-  <!-- WHY US -->
-  <section class="why-section" id="eat">
-    <div class="why-inner">
-      <div class="why-text reveal">
-        <p class="section-eyebrow">Why Visit Chamonix</p>
-        <h2 class="section-title">Your trusted <em>alpine</em> guide</h2>
-        <p>We are locals, adventurers and passionate storytellers. We know every restaurant, every hidden trail, every hotel worth staying at in Chamonix.</p>
-        <p>Whether you're planning your first visit or your tenth, we're your reference for the best of Chamonix Mont Blanc.</p>
-        <a href="#contact" class="btn btn-dark" style="margin-top: 1rem;">Work with us →</a>
+  <!-- QUICK LINKS -->
+  <section class="categories">
+    <div class="categories-inner reveal">
+      <p class="section-eyebrow">What are you looking for?</p>
+      <h2 class="section-title">Everything for your <em>stay</em>,<br>on one page</h2>
+      <div class="cat-grid">
+        <a href="#stay" class="cat-card"><span class="cat-icon">🏨</span><div class="cat-name">Hotels & B&B</div><div class="cat-desc">48 hotels + guesthouses</div></a>
+        <a href="#eat" class="cat-card"><span class="cat-icon">🍽️</span><div class="cat-name">Eat tonight</div><div class="cat-desc">Fine dining to quick pizza</div></a>
+        <a href="#do" class="cat-card"><span class="cat-icon">🎿</span><div class="cat-name">Things to do</div><div class="cat-desc">Winter & summer</div></a>
+        <a href="#kids" class="cat-card"><span class="cat-icon">🧒</span><div class="cat-name">With kids</div><div class="cat-desc">Ages & tips</div></a>
+        <a href="#hikes" class="cat-card"><span class="cat-icon">🥾</span><div class="cat-name">Hikes</div><div class="cat-desc">Easy to epic</div></a>
+        <a href="#trips" class="cat-card"><span class="cat-icon">🚗</span><div class="cat-name">Day trips</div><div class="cat-desc">Annecy, Italy, Swiss</div></a>
       </div>
-      <div class="why-features reveal">
-        <div class="why-feature">
-          <div class="why-feature-icon">🗺️</div>
-          <h3>Local Knowledge</h3>
-          <p>Real recommendations from people who live and breathe Chamonix.</p>
+    </div>
+  </section>
+
+  <!-- STAY: HOTELS -->
+  <section class="sec" id="stay">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Stay</p>
+      <h2 class="section-title reveal">Hotels in Chamonix <em>& the valley</em></h2>
+      <p class="sec-lead reveal">48 hotels, all within about 15 minutes of Chamonix — from five-star palaces to budget chalets. Filter by area: the centre is walkable and lively, Les Praz and Argentière are quieter and close to the slopes, Les Houches is cheaper and great for families.</p>
+      <div class="chips reveal" id="areaChips"><button class="chip on" data-area="all">All areas</button><button class="chip" data-area="centre">Chamonix centre</button><button class="chip" data-area="praz">Les Praz · Les Bois · Lavancher</button><button class="chip" data-area="argentiere">Argentière · Le Tour · Vallorcine</button><button class="chip" data-area="houches">Les Houches · Les Bossons · Servoz</button><button class="chip" data-area="altitude">At altitude</button></div>
+      <div class="h-grid" id="hotelGrid">
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Mont-Blanc</h4><span class="stars">★★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">The grand dame of Chamonix, home of Le Matafan restaurant</p>
+  <div class="h-foot"><span class="price">from €300</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Mont-Blanc+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Le Hameau Albert 1er</h4><span class="stars">★★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Relais &amp; Châteaux, Michelin-starred Albert 1er and La Maison Carrier</p>
+  <div class="h-foot"><span class="price">from €197</span><a href="https://www.google.com/maps/search/?api=1&query=Le+Hameau+Albert+1er+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Le Morgane</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Elegant and intimate, close to the Aiguille du Midi lift</p>
+  <div class="h-foot"><span class="price">from €113</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Morgane+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Heliopic Hotel &amp; Spa</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">At the foot of the Aiguille du Midi, spa, Akashon restaurant</p>
+  <div class="h-foot"><span class="price">from €110</span><a href="https://www.google.com/maps/search/?api=1&query=Heliopic+Hotel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Park Hotel Suisse &amp; Spa</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Opposite the tourist office, 50 m from the ski shuttles</p>
+  <div class="h-foot"><span class="price">from €134</span><a href="https://www.google.com/maps/search/?api=1&query=Park+Hotel+Suisse+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Chalet Hôtel Le Prieuré &amp; Spa</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Big chalet-hotel with spa, near the centre</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Chalet+H%C3%B4tel+Le+Prieur%C3%A9+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Cosmiques Hôtel</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Minimalist mountain-refuge design, opened 2021</p>
+  <div class="h-foot"><span class="price">from €81</span><a href="https://www.google.com/maps/search/?api=1&query=Cosmiques+H%C3%B4tel+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Alpina Eclectic Hotel &amp; Spa</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Design hotel in the heart of town</p>
+  <div class="h-foot"><span class="price">from €113</span><a href="https://www.google.com/maps/search/?api=1&query=Alpina+Eclectic+Hotel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Lykke Slow Hotel &amp; Spa</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Ex-Mercure, contemporary, 24-hour reception</p>
+  <div class="h-foot"><span class="price">from €113</span><a href="https://www.google.com/maps/search/?api=1&query=Lykke+Slow+Hotel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Big Sky Hotel &amp; Spa</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Modern rooms with spa</p>
+  <div class="h-foot"><span class="price">from €99</span><a href="https://www.google.com/maps/search/?api=1&query=Big+Sky+Hotel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>La Folie Douce Hotel</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Lively hotel at the Savoy nursery slopes, dorms to family rooms</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=La+Folie+Douce+Hotel+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Pointe Isabelle</h4><span class="stars">★★★</span></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Central, with good-value daily lunch specials</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Pointe+Isabelle+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Grand Hotel des Alpes</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Hotel in the town centre</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Grand+Hotel+des+Alpes+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Le Faucigny</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Boutique hotel in the historic heart</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Faucigny+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel de l&#x27;Arve</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Riverside, in the centre</p>
+  <div class="h-foot"><span class="price">from €90</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+de+l%27Arve+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Le Chamonix</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Simple hotel in the centre</p>
+  <div class="h-foot"><span class="price">from €88</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Chamonix+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Les Aiglons Hotel</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Modern hotel in town</p>
+  <div class="h-foot"><span class="price">from €109</span><a href="https://www.google.com/maps/search/?api=1&query=Les+Aiglons+Hotel+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel La Croix Blanche</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Central location</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+La+Croix+Blanche+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hotel Richemond</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Run by the same family for three generations</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Richemond+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel La Verticale</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Small hotel in the centre</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+La+Verticale+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hotel PlanB</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Kids&#x27; corner, mini bowling, big communal tables</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+PlanB+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel L&#x27;Oustalet</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Hotel in Chamonix</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+L%27Oustalet+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hotel Gourmets &amp; Italy</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Near the centre, Italian touch</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Gourmets+%26+Italy+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Chalet Hôtel La Sapinière</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Traditional chalet-hotel</p>
+  <div class="h-foot"><span class="price">from €139</span><a href="https://www.google.com/maps/search/?api=1&query=Chalet+H%C3%B4tel+La+Sapini%C3%A8re+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Les Lanchers</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Good value</p>
+  <div class="h-foot"><span class="price">from €86</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Les+Lanchers+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Auberge du Manoir</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Charming small hotel</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Auberge+du+Manoir+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel des Lacs</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">About 1.5 km from the centre</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+des+Lacs+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel Le Vert</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Bar, Sunday roast in season</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Vert+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="centre">
+  <div class="h-top"><h4>Hôtel La Chaumière Mountain Lodge</h4></div>
+  <p class="h-area">📍 Chamonix centre</p>
+  <p class="h-note">Budget-friendly lodge</p>
+  <div class="h-foot"><span class="price">from €78</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+La+Chaumi%C3%A8re+Mountain+Lodge+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Auberge du Bois Prin</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">Savoyard chalet on the sunny side, facing Mont Blanc</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Auberge+du+Bois+Prin+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Arveyron Open House</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">Bois du Bouchet, mountain views from every room</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Arveyron+Open+House+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Hôtel Eden</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">Les Praz, near the Flégère lift and the train</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Eden+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Hôtel Le Labrador</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">By the Chamonix golf course</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Labrador+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Hôtel Jeu de Paume</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">Chalet-hotel in the sunny hamlet of Lavancher</p>
+  <div class="h-foot"><span class="price">from €154</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Jeu+de+Paume+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="praz">
+  <div class="h-top"><h4>Excelsior Chamonix Hôtel &amp; Spa</h4></div>
+  <p class="h-area">📍 Les Praz · Les Bois · Lavancher</p>
+  <p class="h-note">Les Tines, panoramic Mont Blanc views</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Excelsior+Chamonix+H%C3%B4tel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="argentiere">
+  <div class="h-top"><h4>Les Grands Montets Hotel &amp; Spa</h4><span class="stars">★★★★</span></div>
+  <p class="h-area">📍 Argentière · Le Tour · Vallorcine</p>
+  <p class="h-note">At the foot of the Grands Montets and cross-country trails</p>
+  <div class="h-foot"><span class="price">from €128</span><a href="https://www.google.com/maps/search/?api=1&query=Les+Grands+Montets+Hotel+%26+Spa+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="argentiere">
+  <div class="h-top"><h4>Hôtel La Couronne</h4><span class="stars">★★★</span></div>
+  <p class="h-area">📍 Argentière · Le Tour · Vallorcine</p>
+  <p class="h-note">In Argentière village, 800 m from the station</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+La+Couronne+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="argentiere">
+  <div class="h-top"><h4>Hôtel Le Dahu</h4><span class="stars">★★</span></div>
+  <p class="h-area">📍 Argentière · Le Tour · Vallorcine</p>
+  <p class="h-note">Simple and friendly, Argentière</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Le+Dahu+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="argentiere">
+  <div class="h-top"><h4>Hôtel du Buet</h4></div>
+  <p class="h-area">📍 Argentière · Le Tour · Vallorcine</p>
+  <p class="h-note">Vallorcine, quiet end of the valley</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+du+Buet+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>RockyPop Hotel</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Colourful, fun, playpark and arcade — great for families</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=RockyPop+Hotel+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Hôtel du Bois</h4><span class="stars">★★★</span></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Indoor pool and sauna, Le Caprice restaurant</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+du+Bois+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Hotel Les Campanules</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Great value chalet-hotel</p>
+  <div class="h-foot"><span class="price">from €67</span><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Les+Campanules+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Hôtel La Barme</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">A few steps from the Les Houches slopes</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+La+Barme+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Auberge du Montagny</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Charming farmhouse hotel</p>
+  <div class="h-foot"><span class="price">from €145</span><a href="https://www.google.com/maps/search/?api=1&query=Auberge+du+Montagny+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Ibis Styles Les Houches</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">150 m from the Bellevue cable car</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Ibis+Styles+Les+Houches+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Hôtel Aiguille du Midi</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Les Bossons, family-run, garden and free pool</p>
+  <div class="h-foot"><span class="price">from €96</span><a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Aiguille+du+Midi+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="houches">
+  <div class="h-top"><h4>Auberge des Gorges de la Diosaz</h4></div>
+  <p class="h-area">📍 Les Houches · Les Bossons · Servoz</p>
+  <p class="h-note">Servoz, at the entrance of the valley</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Auberge+des+Gorges+de+la+Diosaz+Les+Houches" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+<div class="h-card" data-area="altitude">
+  <div class="h-top"><h4>Refuge du Montenvers (Terminal Neige)</h4></div>
+  <p class="h-area">📍 At altitude</p>
+  <p class="h-note">1,913 m above the Mer de Glace — reachable only by the cog train</p>
+  <div class="h-foot"><a href="https://www.google.com/maps/search/?api=1&query=Refuge+du+Montenvers+%28Terminal+Neige%29+Chamonix" target="_blank" rel="noopener">Map & website ↗</a></div>
+</div>
+      </div>
+      <p class="note-box">★ = official star rating where published. “From” prices are the lowest nightly rates shown on the tourist office booking site in December 2026 and change with dates — tap “Map & website” for the hotel's site, photos and reviews.</p>
+    </div>
+  </section>
+
+  <!-- STAY: B&B -->
+  <section class="sec alt" id="bnb">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Stay like a local</p>
+      <h2 class="section-title reveal">B&Bs, guesthouses <em>& gîtes</em></h2>
+      <p class="sec-lead reveal">Chambres d'hôtes (B&B) and gîtes are run by local families — a warm welcome, breakfast with local products and often the best views. The tourist office keeps an official list; we added well-rated ones found on booking sites.</p>
+      <div class="b-wrap reveal">
+        <div class="b-box"><h3>Official tourist-office list</h3>
+<div class="b-row"><div><strong>La Crèmerie Balmat</strong> <span class="muted">· Chamonix</span><br><span class="small">Chambre d&#x27;hôtes, quiet chalet 5 min from the centre, open all year</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=La+Cr%C3%A8merie+Balmat+Chamonix" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte Le Chalet</strong> <span class="muted">· Chamonix</span><br><span class="small">Gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+Le+Chalet+Chamonix" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte le Chamoniard Volant</strong> <span class="muted">· Chamonix</span><br><span class="small">Gîte / dorms</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+le+Chamoniard+Volant+Chamonix" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte le Nouveau Grassonnet</strong> <span class="muted">· Argentière</span><br><span class="small">Gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+le+Nouveau+Grassonnet+Argenti%C3%A8re" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chalet le Vieux Grassonnet</strong> <span class="muted">· Argentière</span><br><span class="small">Chalet</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chalet+le+Vieux+Grassonnet+Argenti%C3%A8re" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chalet Viñales</strong> <span class="muted">· Les Houches</span><br><span class="small">Chalet</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chalet+Vi%C3%B1ales+Les+Houches" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chalet Refuge Michel Fagot</strong> <span class="muted">· Les Houches</span><br><span class="small">Refuge-style gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chalet+Refuge+Michel+Fagot+Les+Houches" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte Méandres – Tupilak</strong> <span class="muted">· Les Houches</span><br><span class="small">Gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+M%C3%A9andres+%E2%80%93+Tupilak+Les+Houches" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte Mermoud</strong> <span class="muted">· Vallorcine</span><br><span class="small">Gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+Mermoud+Vallorcine" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Gîte Saint Louis</strong> <span class="muted">· Vallorcine</span><br><span class="small">Gîte</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=G%C3%AEte+Saint+Louis+Vallorcine" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chalet La Loriaz</strong> <span class="muted">· Vallorcine</span><br><span class="small">Mountain chalet</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chalet+La+Loriaz+Vallorcine" target="_blank" rel="noopener">Map ↗</a></div>
         </div>
-        <div class="why-feature">
-          <div class="why-feature-icon">📸</div>
-          <h3>Visual Content</h3>
-          <p>Stunning photos and videos that inspire travel decisions.</p>
+        <div class="b-box"><h3>Well rated on booking sites</h3>
+<div class="b-row"><div><strong>B&amp;B Chalet Les Frênes</strong> <span class="muted">· Les Bossons</span><br><span class="small">Views of Mont Blanc and the Aiguille du Midi</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=B%26B+Chalet+Les+Fr%C3%AAnes+Les+Bossons" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chambre d&#x27;hôtes Refuge Margot</strong> <span class="muted">· Chamonix</span><br><span class="small">Family room, very well rated</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chambre+d%27h%C3%B4tes+Refuge+Margot+Chamonix" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>TellaMaison</strong> <span class="muted">· Chamonix</span><br><span class="small">Chambres d&#x27;hôtes</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=TellaMaison+Chamonix" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>L&#x27;Ore du Bois – Maison d&#x27;hôtes</strong> <span class="muted">· Les Houches</span><br><span class="small">Very well rated guesthouse</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=L%27Ore+du+Bois+%E2%80%93+Maison+d%27h%C3%B4tes+Les+Houches" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>Chalet Mountain Vibes</strong> <span class="muted">· Les Houches</span><br><span class="small">Recently renovated, garden and sun terrace</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=Chalet+Mountain+Vibes+Les+Houches" target="_blank" rel="noopener">Map ↗</a></div>
+<div class="b-row"><div><strong>The Guest House</strong> <span class="muted">· Vallorcine</span><br><span class="small">Small guesthouse</span></div>
+<a href="https://www.google.com/maps/search/?api=1&query=The+Guest+House+Vallorcine" target="_blank" rel="noopener">Map ↗</a></div>
         </div>
-        <div class="why-feature">
-          <div class="why-feature-icon">🤝</div>
-          <h3>Brand Partnerships</h3>
-          <p>We connect hotels, restaurants and brands with the right audience.</p>
+      </div>
+      <div class="b-search reveal"><a class="btn btn-ghost sm" href="https://en.chamonix.com/listing/98536" target="_blank" rel="noopener">Official tourist office list ↗</a><a class="btn btn-ghost sm" href="https://www.airbnb.com/s/Chamonix-Mont-Blanc--France/homes" target="_blank" rel="noopener">Airbnb — Chamonix ↗</a><a class="btn btn-ghost sm" href="https://www.booking.com/searchresults.html?ss=Chamonix-Mont-Blanc&amp;nflt=ht_id%3D208" target="_blank" rel="noopener">Booking.com — B&amp;Bs ↗</a><a class="btn btn-ghost sm" href="https://www.gites-de-france.com/fr/chamonix" target="_blank" rel="noopener">Gîtes de France ↗</a><a class="btn btn-ghost sm" href="https://www.chambres-hotes.fr/chambres-hotes_chamonix-mont-blanc_32548.html" target="_blank" rel="noopener">Chambres-hotes.fr ↗</a></div>
+      <p class="note-box">Private rentals on Airbnb change every week, so we link to live searches instead of listing them. Tip: ask your host for the <strong>Carte d'Hôte</strong> (guest card) — it gives free buses and trains in the valley.</p>
+    </div>
+  </section>
+
+  <!-- EAT -->
+  <section class="sec" id="eat">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Eat & drink</p>
+      <h2 class="section-title reveal">Where to eat <em>tonight</em></h2>
+      <p class="sec-lead reveal">From Michelin stars to a burger after skiing. Most restaurants serve lunch around 12:00–14:00 and dinner from 19:00 to about 22:00; in high season (Christmas, February, July–August) book dinner a day or two ahead.</p>
+
+      <h3 class="sub-title reveal">Fine dining & special dinners <span class="price-band">€€€</span></h3>
+      <div class="d-grid reveal">
+<div class="d-card"><h4>Albert 1er</h4><p class="h-area">📍 Le Hameau Albert 1er, 38 route du Bouchet</p><p>Michelin-starred, family-run since 1903</p><p class="hours">🕖 Dinner only, Fri–Tue 19:15–21:00 · winter season 4 Dec 2026 – 10 Apr 2027</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Albert+1er+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Le Matafan</h4><p class="h-area">📍 Hôtel Mont-Blanc, 62 allée du Majestic</p><p>Refined but relaxed, menu changes every two weeks</p><p class="hours">🕖 Daily 12:00–14:00 and 19:00–21:30</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Matafan+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Auberge du Bois Prin</h4><p class="h-area">📍 69 chemin de l&#x27;Hermine</p><p>Garden-led cooking, Emmanuel Renaut&#x27;s tasting menu</p><p class="hours">🕖 Tasting menu two days a week — book</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Auberge+du+Bois+Prin+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Maison Carrier</h4><p class="h-area">📍 Albert 1er complex</p><p>Chic Savoyard chalet, the pike quenelles are famous</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Maison+Carrier+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>L&#x27;Heliopic Akashon</h4><p class="h-area">📍 Foot of the Aiguille du Midi</p><p>French gastronomy with Italian touches, terrace</p><p class="hours">🕖 Dinner 19:00–22:00</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=L%27Heliopic+Akashon+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Fruitière</h4><p class="h-area">📍 La Folie Douce Hotel</p><p>Gourmet regional and Savoyard cuisine</p><p class="hours">🕖 Every evening 19:00–23:00</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Fruiti%C3%A8re+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Le Comptoir des Alpes</h4><p class="h-area">📍 Hôtel Le Morgane</p><p>Modern Franco-Italian</p><p class="hours">🕖 Open every day</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Comptoir+des+Alpes+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>L&#x27;Atmosphère</h4><p class="h-area">📍 Centre, by the river Arve</p><p>Classic French, river-view room, good set menus</p><p class="hours">🕖 Lunch &amp; dinner daily, all year — book</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=L%27Atmosph%C3%A8re+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Le Cap Horn</h4><p class="h-area">📍 Centre</p><p>Gault&amp;Millau-listed restaurant</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Cap+Horn+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Cabane des Praz</h4><p class="h-area">📍 Les Praz (by the golf)</p><p>Modern French and Savoyard in a wooden cabin</p><p class="hours">🕖 Daily 12:00–23:00 · great lunch menu</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Cabane+des+Praz+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+      </div>
+
+      <h3 class="sub-title reveal">Savoyard classics: fondue, raclette, tartiflette <span class="price-band">€€</span></h3>
+      <div class="d-grid reveal">
+<div class="d-card"><h4>La Calèche</h4><p class="h-area">📍 Centre</p><p>The classic: fondue, raclette, tartiflette</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Cal%C3%A8che+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Le Monchu</h4><p class="h-area">📍 Place Balmat</p><p>Fondue and pierrade overlooking the square</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Monchu+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Malabar Princess</h4><p class="h-area">📍 Centre</p><p>All about cheese: fondue and raclette</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Malabar+Princess+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Boccalette</h4><p class="h-area">📍 Centre</p><p>All-day service, popular Savoyard set menu</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Boccalette+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Tablée</h4><p class="h-area">📍 Centre</p><p>Traditional chalet-style restaurant</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Tabl%C3%A9e+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>La Table du Refuge</h4><p class="h-area">📍 Chamonix Sud</p><p>Simple, inventive local cooking and sharing plates</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=La+Table+du+Refuge+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Restaurant de l&#x27;Hôtel Aiguille du Midi</h4><p class="h-area">📍 Les Bossons</p><p>Family-run, traditional; garden terrace in summer</p><p class="hours">🕖 Lunch &amp; dinner — book</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Restaurant+de+l%27H%C3%B4tel+Aiguille+du+Midi+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+<div class="d-card"><h4>Le Refuge des Loups</h4><p class="h-area">📍 Les Houches, opposite the Bellevue lift</p><p>Fondue, boudin, entrecôte</p><p class="hours muted">🕖 Check today's hours on the map</p>
+<a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Refuge+des+Loups+Chamonix" target="_blank" rel="noopener">Map, menu & hours ↗</a></div>
+      </div>
+
+      <h3 class="sub-title reveal">Quick, casual & cheap eats <span class="price-band">€</span></h3>
+      <div class="q-grid reveal">
+<div class="q-col"><h4>Burgers &amp; hot dogs</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Poco+Loco+Chamonix" target="_blank" rel="noopener"><strong>Poco Loco</strong></a> <span class="muted">· Main street</span><br><span class="small">A Chamonix institution: huge burgers with crunchy bread, tiny room</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=La+Maison+de+Burgers+Chamonix" target="_blank" rel="noopener"><strong>La Maison de Burgers</strong></a> <span class="muted">· Rue Paccard &amp; Av. Ravanel le Rouge</span><br><span class="small">Bacon cheeseburger &amp; fries, good value</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Roster+Chamonix" target="_blank" rel="noopener"><strong>Roster</strong></a> <span class="muted">· 50 m from the train station</span><br><span class="small">Order at the counter, eat in</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=MBC+Microbrewery+Chamonix" target="_blank" rel="noopener"><strong>MBC Microbrewery</strong></a> <span class="muted">· Centre</span><br><span class="small">Burgers, wings, ribs and home-brewed beer; kitchen open late</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Bighorn+Bistro+Chamonix" target="_blank" rel="noopener"><strong>Bighorn Bistro</strong></a> <span class="muted">· Centre</span><br><span class="small">American bar, ribs and tenders, happy hour</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Cool+Cats+Chamonix" target="_blank" rel="noopener"><strong>Cool Cats</strong></a> <span class="muted">· Centre</span><br><span class="small">Hot dogs: meat, veggie, vegan — outdoor seats only</span></li></ul></div>
+<div class="q-col"><h4>Pizza &amp; Italian</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Casa+Valerio+Chamonix" target="_blank" rel="noopener"><strong>Casa Valerio</strong></a> <span class="muted">· Centre</span><br><span class="small">Wood-fired pizza by award-winning pizzaiolos — book</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=The+Dainty+Pizza+Chamonix" target="_blank" rel="noopener"><strong>The Dainty Pizza</strong></a> <span class="muted">· Chamonix Sud</span><br><span class="small">Slow-dough pizza, eat in or takeaway</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Neapolis+Chamonix" target="_blank" rel="noopener"><strong>Neapolis</strong></a> <span class="muted">· Galerie Alpina</span><br><span class="small">Pizzeria with a terrace on the Arve</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Joia+by+Pizzeria+du+Moulin+Chamonix" target="_blank" rel="noopener"><strong>Joia by Pizzeria du Moulin</strong></a> <span class="muted">· Rue du Moulin</span><br><span class="small">Sicilian-style pizza and pasta</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Little+Boxes+Chamonix" target="_blank" rel="noopener"><strong>Little Boxes</strong></a> <span class="muted">· Opposite the bus station</span><br><span class="small">Quick bite and drinks</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Le+Stone+Chamonix" target="_blank" rel="noopener"><strong>Le Stone</strong></a> <span class="muted">· Argentière</span><br><span class="small">Post-ski pizza and beer</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Lou+Vio+Chamonix" target="_blank" rel="noopener"><strong>Pizzeria Lou Vio</strong></a> <span class="muted">· Les Houches (church)</span><br><span class="small">Takeaway pizza</span></li></ul></div>
+<div class="q-col"><h4>Asian, Indian &amp; takeaway</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Satsuki+Chamonix" target="_blank" rel="noopener"><strong>Satsuki</strong></a> <span class="muted">· Centre</span><br><span class="small">Japanese, great lunch deals and sushi platters</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Yumidori+Chamonix" target="_blank" rel="noopener"><strong>Yumidori</strong></a> <span class="muted">· Centre</span><br><span class="small">Refined sushi, eat in or takeaway</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Tanpopo+Chamonix" target="_blank" rel="noopener"><strong>Tanpopo</strong></a> <span class="muted">· Near the train station</span><br><span class="small">Gyoza and ramen</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Annapurna+Chamonix" target="_blank" rel="noopener"><strong>Annapurna</strong></a> <span class="muted">· Centre</span><br><span class="small">Traditional curry house (two restaurants)</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Gandhi+Chamonix" target="_blank" rel="noopener"><strong>Gandhi</strong></a> <span class="muted">· Les Houches, St Antoine</span><br><span class="small">Family-run Indian</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Thai+to+Go+Chamonix" target="_blank" rel="noopener"><strong>Thai to Go</strong></a> <span class="muted">· Centre</span><br><span class="small">Pad thai and green curry, fast</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=ELA+Chamonix" target="_blank" rel="noopener"><strong>ELA</strong></a> <span class="muted">· Centre</span><br><span class="small">Mediterranean takeaway: falafel, hummus</span></li></ul></div>
+<div class="q-col"><h4>Cheap lunch &amp; healthy</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Moo+Chamonix" target="_blank" rel="noopener"><strong>Moo</strong></a> <span class="muted">· Centre</span><br><span class="small">Locals&#x27; favourite lunch deal with salad buffet</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Chambre+Neuf+Chamonix" target="_blank" rel="noopener"><strong>Chambre Neuf</strong></a> <span class="muted">· Opposite the station</span><br><span class="small">Fixed-price lunch, lively après-ski</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Bistrot+des+Sports+Chamonix" target="_blank" rel="noopener"><strong>Bistrot des Sports</strong></a> <span class="muted">· Centre</span><br><span class="small">Historic bistro, lunch specials</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Green+Gorilla+Chamonix" target="_blank" rel="noopener"><strong>Green Gorilla</strong></a> <span class="muted">· Centre</span><br><span class="small">Poke bowls and wraps</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Sesame+Chamonix" target="_blank" rel="noopener"><strong>Sesame</strong></a> <span class="muted">· Centre</span><br><span class="small">Veggie Mediterranean, falafel bowls</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Arctic+Cafe+Chamonix" target="_blank" rel="noopener"><strong>Arctic Cafe</strong></a> <span class="muted">· Centre</span><br><span class="small">Bowls, toasts and juices</span></li></ul></div>
+<div class="q-col"><h4>Bakeries, brunch &amp; sweets</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=L%27Al%27pain+Chamonix" target="_blank" rel="noopener"><strong>L&#x27;Al&#x27;pain</strong></a> <span class="muted">· Centre</span><br><span class="small">Bread, sandwiches and cakes</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Au+Mont+Chou+Chamonix" target="_blank" rel="noopener"><strong>Au Mont Chou</strong></a> <span class="muted">· Centre</span><br><span class="small">Filled croissants made to order</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Pin-Pin+Levain+Chamonix" target="_blank" rel="noopener"><strong>Pin-Pin Levain</strong></a> <span class="muted">· Chamonix Sud</span><br><span class="small">Sourdough — often sells out</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Deli+131+Chamonix" target="_blank" rel="noopener"><strong>Deli 131</strong></a> <span class="muted">· Chamonix Sud</span><br><span class="small">Brunch, eggs Benedict</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Cafe+Bluebird+Chamonix" target="_blank" rel="noopener"><strong>Cafe Bluebird</strong></a> <span class="muted">· Opposite the Aiguille du Midi lift</span><br><span class="small">Full English and bacon rolls</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Chalet+4810+Chamonix" target="_blank" rel="noopener"><strong>Chalet 4810</strong></a> <span class="muted">· Centre</span><br><span class="small">Stylish tea room</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Les+Petits+Gourmands+Chamonix" target="_blank" rel="noopener"><strong>Les Petits Gourmands</strong></a> <span class="muted">· Centre</span><br><span class="small">Historic tea room, outdoor tables</span></li><li><a href="https://www.google.com/maps/search/?api=1&query=Gateau+%26+Cacao+Chamonix" target="_blank" rel="noopener"><strong>Gateau &amp; Cacao</strong></a> <span class="muted">· Centre</span><br><span class="small">Chocolates and macarons</span></li></ul></div>
+      </div>
+      <p class="note-box">Every name links to its map listing, where you'll find today's opening hours, menu and booking. Mountain restaurants on the slopes usually serve lunch only. Families: <strong>Hotel PlanB</strong> (kids' corner, mini bowling), <strong>RockyPop</strong> (playpark, arcade) and <strong>La Folie Douce</strong> are the most kid-friendly places to eat.</p>
+    </div>
+  </section>
+
+  <!-- DO -->
+  <section class="sec alt" id="do">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Things to do</p>
+      <h2 class="section-title reveal">Season by <em>season</em></h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-season="winter" role="tab">❄️ Winter (Dec–Apr)</button>
+        <button class="tab" data-season="summer" role="tab">☀️ Summer (Jun–Sep)</button>
+      </div>
+      <div class="legend">Suitable for: <span class="kid k-all">👶 All ages</span><span class="kid k-ok">Kids 3–5+</span><span class="kid k-mid">Kids 8–12+</span><span class="kid k-no">Adults</span></div>
+      <div class="panel" data-panel="winter"><div class="a-grid">
+<div class="a-card"><div class="a-icon">⛷️</div><div><div class="a-head"><h4>Skiing &amp; snowboarding</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Five ski areas — Brévent-Flégère (sunny, views of Mont Blanc), Grands Montets (freeride, glacier), Balme-Le Tour (gentle, great for families), Les Houches (forest runs) and the Planards/Savoy nursery slopes in town. Season 2026–27: La Flégère opened 28 Nov; Brévent and Balme from 12 Dec; new Argentière–Lognan gondola at the Grands Montets. One pass, “Chamonix Le Pass”, covers Grands Montets, Balme and Brévent-Flégère; under 5s ski free.</p><a class="card-link" href="https://en.chamonix.com/activities/winter/skiing" target="_blank" rel="noopener">More info ↗</a></div></div>
+<div class="a-card"><div class="a-icon">🧒</div><div><div class="a-head"><h4>Ski school for kids</h4><span class="kid k-ok">Kids 3+</span></div>
+<p>ESF and private schools run Piou-Piou clubs for little ones on the Planards, Savoy, Chosalets and Vormaine nursery slopes. Book lessons early for Christmas and February holidays.</p></div></div>
+<div class="a-card"><div class="a-icon">🏔️</div><div><div class="a-head"><h4>Vallée Blanche</h4><span class="kid k-no">Adults</span></div>
+<p>The legendary 20 km off-piste descent from the Aiguille du Midi across the glaciers to the Mer de Glace. Only with a mountain guide, good level required. Not before 19 December this season.</p></div></div>
+<div class="a-card"><div class="a-icon">🥾</div><div><div class="a-head"><h4>Snowshoeing</h4><span class="kid k-ok">Kids 5+</span></div>
+<p>Marked snowshoe trails in the forests and at Vallorcine/Le Tour, or guided outings. Easy, quiet, magical.</p></div></div>
+<div class="a-card"><div class="a-icon">🐕</div><div><div class="a-head"><h4>Dog sledding</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Mushers take families through snowy forests — kids love meeting the dogs.</p><a class="card-link" href="https://en.chamonix.com/dog-sledging" target="_blank" rel="noopener">More info ↗</a></div></div>
+<div class="a-card"><div class="a-icon">⛸️</div><div><div class="a-head"><h4>Ice skating</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Covered rink at the Richard Bozon centre (home of the Chamonix hockey team) with skate hire and family sessions.</p></div></div>
+<div class="a-card"><div class="a-icon">🎿</div><div><div class="a-head"><h4>Cross-country &amp; biathlon</h4><span class="kid k-ok">Kids 5+</span></div>
+<p>50 km of groomed Nordic trails; the Bois du Bouchet loop is in town. Try laser-rifle biathlon.</p></div></div>
+<div class="a-card"><div class="a-icon">🛷</div><div><div class="a-head"><h4>Sledging &amp; Luge Alpine Coaster</h4><span class="kid k-ok">Kids 3+</span></div>
+<p>Sledge run at the Bois du Bouchet, and the 1.3 km rail coaster at the Planards runs all year (kids 3–7 ride with an adult).</p></div></div>
+<div class="a-card"><div class="a-icon">🧊</div><div><div class="a-head"><h4>Mer de Glace ice cave</h4><span class="kid k-ok">Kids 5+</span></div>
+<p>Cog train to Montenvers + new gondola + ice cave carved every year. Ice cave closed until 18 Dec 2026, reopens for the winter season. Adult ~€50, child ~€42, family €154.</p><a class="card-link" href="https://en.chamonix.com/activities/practical-information-about-the-lifts/mer-de-glace-et-train-du-montenvers" target="_blank" rel="noopener">More info ↗</a></div></div>
+<div class="a-card"><div class="a-icon">🏊</div><div><div class="a-head"><h4>Indoor pool &amp; spa</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Richard Bozon centre: 25 m indoor pool, kids&#x27; pool and water slide — perfect bad-weather plan.</p></div></div>
+      </div></div>
+      <div class="panel" data-panel="summer"><div class="a-grid">
+<div class="a-card"><div class="a-icon">🥾</div><div><div class="a-head"><h4>Hiking</h4><span class="kid k-all">👶 All ages</span></div>
+<p>From flat riverside walks to Lac Blanc — see our hike guide below.</p></div></div>
+<div class="a-card"><div class="a-icon">🚣</div><div><div class="a-head"><h4>Rafting on the Arve</h4><span class="kid k-mid">Kids 8+</span></div>
+<p>8–10 km of class III glacial river between Les Praz and Les Houches. Gentler intro rafting at Passy for kids 7+. The Compagnie des Guides&#x27; white-water base is next to the tennis courts.</p></div></div>
+<div class="a-card"><div class="a-icon">🪂</div><div><div class="a-head"><h4>Tandem paragliding</h4><span class="kid k-ok">Kids 5+</span></div>
+<p>Take off from Planpraz (Brévent) and land in town, with Mont Blanc in front of you. No experience needed; from age 5 with some providers.</p></div></div>
+<div class="a-card"><div class="a-icon">🧗</div><div><div class="a-head"><h4>Via ferrata &amp; climbing</h4><span class="kid k-mid">12+</span></div>
+<p>Les Evettes (Flégère) is an aerial balcony facing Mont Blanc — minimum height 1.50 m. Curalla at Passy suits beginners. Rent the kit in town or go with a guide.</p></div></div>
+<div class="a-card"><div class="a-icon">🌲</div><div><div class="a-head"><h4>Tree-top adventure park</h4><span class="kid k-ok">Kids 4+</span></div>
+<p>Les Gaillands, by the lake: rope courses and zip lines from age 4.</p></div></div>
+<div class="a-card"><div class="a-icon">💦</div><div><div class="a-head"><h4>Canyoning &amp; hydrospeed</h4><span class="kid k-mid">12+</span></div>
+<p>Jump, slide and abseil in the Barberine canyon at Vallorcine, or surf the Arve on a hydrospeed board.</p></div></div>
+<div class="a-card"><div class="a-icon">🚵</div><div><div class="a-head"><h4>Mountain biking</h4><span class="kid k-mid">Kids 8+</span></div>
+<p>Trails all over the valley, e-bike rental in town; Les Houches and Vallorcine have bike-friendly lifts.</p></div></div>
+<div class="a-card"><div class="a-icon">🎾</div><div><div class="a-head"><h4>Tennis</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Public courts at Tennis de Chamonix Mont-Blanc, in town next to the white-water base — book by the hour.</p></div></div>
+<div class="a-card"><div class="a-icon">⛳</div><div><div class="a-head"><h4>Golf</h4><span class="kid k-mid">Kids 8+</span></div>
+<p>18-hole Chamonix golf course at Les Praz, facing the Mont Blanc massif.</p></div></div>
+<div class="a-card"><div class="a-icon">🏊</div><div><div class="a-head"><h4>Swimming</h4><span class="kid k-all">👶 All ages</span></div>
+<p>Outdoor 50 m pool in summer at Richard Bozon, lakes at Les Gaillands (picnic) and Passy (beach, mini golf, go-karts).</p></div></div>
+<div class="a-card"><div class="a-icon">🏃</div><div><div class="a-head"><h4>Trail running &amp; UTMB</h4><span class="kid k-no">Adults</span></div>
+<p>Chamonix is the world capital of trail running — UTMB week fills the town at the end of August.</p></div></div>
+<div class="a-card"><div class="a-icon">🏔️</div><div><div class="a-head"><h4>Climbing Mont Blanc</h4><span class="kid k-no">Adults</span></div>
+<p>4,808 m. Only with a certified guide, after acclimatisation and a training climb — usually a 3–6 day programme. Check conditions with the Office de Haute Montagne.</p></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ICONIC -->
+  <section class="sec" id="iconic">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Must-see</p>
+      <h2 class="section-title reveal">The big <em>excursions</em></h2>
+      <p class="sec-lead reveal">Lifts and trains that take you into the high mountains without being a mountaineer. Most run in winter and summer and close for maintenance in spring and autumn. Check the weather first: if the summits are in cloud, choose another day.</p>
+      <div class="i-grid reveal">
+<div class="i-card"><div class="i-alt">3,842 m</div><h4>Aiguille du Midi</h4><p class="i-kids">👨‍👩‍👧 Under 3: not allowed · under 5: not recommended</p><p>The cable car climbs 2,800 m in 20 minutes, the biggest vertical rise of any cable car in the world. At the top: terraces facing Mont Blanc, “Step into the Void” (a glass box over 1,000 m of air), the Tube gallery and a 4D cinema at the base station. Allow 2–3 hours, take warm clothes and sunglasses. Adult return about €59–83 (dynamic pricing, book early).</p><a class="card-link" href="https://en.chamonix.com/activities/practical-information-about-the-lifts/aiguille-du-midi-cable-car" target="_blank" rel="noopener">More info ↗</a></div>
+<div class="i-card"><div class="i-alt">1,913 m</div><h4>Montenvers &amp; Mer de Glace</h4><p class="i-kids">👨‍👩‍👧 Great for families (ice cave from ~5)</p><p>The red cog-railway, running since 1908, climbs through the forest to France&#x27;s largest glacier. A new gondola takes you down to the ice cave (a few stairs remain). The glacier has shrunk dramatically — signs on the way show where the ice was in past years. Includes the Glaciorium exhibition and the historic Refuge du Montenvers.</p><a class="card-link" href="https://en.chamonix.com/activities/practical-information-about-the-lifts/mer-de-glace-et-train-du-montenvers" target="_blank" rel="noopener">More info ↗</a></div>
+<div class="i-card"><div class="i-alt">3,466 m</div><h4>Panoramic Mont Blanc</h4><p class="i-kids">👨‍👩‍👧 Min. age 4 · not for young children</p><p>Summer only (from late June): from the top of the Aiguille du Midi, little gondolas glide 5 km over the glaciers to Pointe Helbronner in Italy. About 50 minutes of pure wow. Adult return €122.</p><a class="card-link" href="https://en.chamonix.com/activities/practical-information-about-the-lifts/panoramic-mont-blanc-cable-car" target="_blank" rel="noopener">More info ↗</a></div>
+<div class="i-card"><div class="i-alt">2,525 m</div><h4>Brévent &amp; Flégère</h4><p class="i-kids">👨‍👩‍👧 All ages</p><p>The sunny side of the valley, straight opposite Mont Blanc. Gondola from the centre to Planpraz, cable car to the summit of Le Brévent. Paragliders take off here; La Flégère is the start of the Lac Blanc hike.</p></div>
+<div class="i-card"><div class="i-alt">2,372 m</div><h4>Tramway du Mont-Blanc</h4><p class="i-kids">👨‍👩‍👧 All ages</p><p>France&#x27;s highest rack railway, from Saint-Gervais/Le Fayet (30 min drive) up to Bellevue and the Nid d&#x27;Aigle glacier.</p></div>
+<div class="i-card"><div class="i-alt">3,466 m</div><h4>Skyway Monte Bianco</h4><p class="i-kids">👨‍👩‍👧 All ages (altitude!)</p><p>The Italian side: rotating cabins from Courmayeur to Punta Helbronner. 30–35 min drive through the Mont Blanc tunnel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS -->
+  <section class="sec alt" id="kids">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Family</p>
+      <h2 class="section-title reveal">Chamonix <em>with kids</em></h2>
+      <div class="kids-wrap reveal">
+        <div class="kids-list">
+          <div class="kid-item"><strong>Paradis des Praz</strong>Stream, horses, playgrounds and ponies, 2.5 km from town. Best for ages 2–7.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Merlet animal park</strong>Chamois, ibex, marmots and deer roaming free at 1,562 m above Les Houches. Summer. Take a rugged buggy.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Planards leisure park & Luge</strong>1.3 km rail coaster all year, plus summer games in town. Kids 3–7 ride with an adult, 8+ alone.<br><span class="kid k-ok">Kids 3+</span></div>
+          <div class="kid-item"><strong>Richard Bozon pool & ice rink</strong>Indoor pool with slide, kids' pool, outdoor 50 m pool in summer, covered ice rink.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Montenvers train & ice cave</strong>Red cog train, a glacier and a cave made of ice: the favourite day out.<br><span class="kid k-ok">Kids 5+</span></div>
+          <div class="kid-item"><strong>Dog sledding</strong>Short family rides through the winter forest with the mushers and their dogs.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Les Gaillands lakes</strong>Picnic, easy walk, tree-top adventure course from 4, climbing rocks.<br><span class="kid k-ok">Kids 4+</span></div>
+          <div class="kid-item"><strong>Ski school & nursery slopes</strong>Piou-Piou clubs on the Planards, Savoy and Vormaine slopes. Under-5s ski free.<br><span class="kid k-ok">Kids 3+</span></div>
+          <div class="kid-item"><strong>Tramway du Mont-Blanc</strong>France's highest rack railway, from Saint-Gervais to the glacier view at Nid d'Aigle.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Lac de Passy</strong>Summer beach, mini golf, go-karts, 25 min away.<br><span class="kid k-all">👶 All ages</span></div>
         </div>
-        <div class="why-feature">
-          <div class="why-feature-icon">🏔️</div>
-          <h3>All Seasons</h3>
-          <p>Summer, winter, spring and autumn — Chamonix is always incredible.</p>
+        <div class="tips">
+          <h3>Good to know with children</h3>
+          <ul>
+            <li><strong>Aiguille du Midi:</strong> not allowed under 3, not recommended under 5. At 3,842 m, headaches are common: go down if a child feels unwell.</li>
+            <li><strong>Panoramic Mont Blanc:</strong> minimum age 4, not for young children.</li>
+            <li>Children under 5 ski free, and most lifts are free under 5.</li>
+            <li>Rafting starts at 7–8, via ferrata needs 1.50 m height, tandem paragliding from 5 with some pilots.</li>
+            <li>Mer de Glace ice cave: a few stairs remain after the gondola — a baby carrier is easier than a stroller.</li>
+            <li>Bad weather? Pool, ice rink, 4D cinema at the Aiguille du Midi base, the new Mont Blanc Museum and the Vox cinema.</li>
+            <li>The Carte d'Hôte (from your hotel or host) gives free valley buses and trains between Servoz and Vallorcine.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- NEWSLETTER -->
-  <section class="newsletter">
-    <div class="newsletter-inner reveal">
-      <p class="section-eyebrow" style="color: rgba(255,255,255,0.7);">Stay Connected</p>
-      <h2>Get the best of<br><em>Chamonix</em> in your inbox</h2>
-      <p>Weekly tips, hidden spots, events and exclusive recommendations. No spam, just the Alps.</p>
-      <div class="newsletter-form">
-        <input type="email" placeholder="your@email.com" />
-        <button onclick="alert('Thanks! Welcome to Chamonix 🏔️')">Subscribe</button>
+  <!-- HIKES -->
+  <section class="sec" id="hikes">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Guide</p>
+      <h2 class="section-title reveal">The classic <em>hikes</em></h2>
+      <p class="sec-lead reveal">Hiking season is mid-June to late September; snow can stay on high trails until July. Lifts save hours of climbing. Before you go, check conditions with the Office de Haute Montagne (+33 4 50 53 22 08), carry water, a jacket and sun cream, and start early.</p>
+      <div class="hk-grid reveal">
+<div class="hk-card"><div class="hk-top"><h4>Paradis des Praz &amp; Petit Balcon</h4><span class="lvl l-easy">Easy</span></div>
+<div class="hk-meta"><span>🚡 From town / Les Praz</span><span>⏱ 1–2 h</span><span class="kid k-all">👶 All ages</span></div><p>Stream, horses, playgrounds — the perfect stroller-friendly family walk. Easy walks at Les Gaillands and the Bois du Bouchet too.</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Lac Bleu from Plan de l&#x27;Aiguille</h4><span class="lvl l-easy">Easy</span></div>
+<div class="hk-meta"><span>🚡 Aiguille du Midi mid-station</span><span>⏱ 30–60 min</span><span class="kid k-ok">Kids 5+</span></div><p>A short walk from the lift to a little lake with glacier views. Great taster of high mountains.</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Le Chapeau &amp; the Mer de Glace view</h4><span class="lvl l-easy">Easy</span></div>
+<div class="hk-meta"><span>🚡 Le Lavancher</span><span>⏱ 45 min each way</span><span class="kid k-ok">Kids 5+</span></div><p>Short climb to a buvette and belvedere over the glacier&#x27;s old tongue.</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Grand Balcon Sud</h4><span class="lvl l-mod">Moderate</span></div>
+<div class="hk-meta"><span>🚡 La Flégère → Planpraz</span><span>⏱ 2 h 30</span><span class="kid k-mid">Kids 8+</span></div><p>Balcony trail facing Mont Blanc the whole way. Great first day to get used to the altitude.</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Grand Balcon Nord</h4><span class="lvl l-mod">Moderate</span></div>
+<div class="hk-meta"><span>🚡 Plan de l&#x27;Aiguille → Montenvers</span><span>⏱ 2 h 30–3 h</span><span class="kid k-mid">Kids 8+</span></div><p>High traverse under the Aiguilles, ending above the Mer de Glace. Ride the train down.</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Lac Blanc</h4><span class="lvl l-mod">Moderate</span></div>
+<div class="hk-meta"><span>🚡 La Flégère lift</span><span>⏱ 1 h 30 up</span><span class="kid k-mid">Kids 8+</span></div><p>Chamonix&#x27;s most famous hike: turquoise lake with Mont Blanc reflected in it, ibex around. Swimming and dogs are not allowed (nature reserve). Return via the Chéserys lakes for a longer loop (hard, ~7–8 h from Argentière).</p></div>
+<div class="hk-card"><div class="hk-top"><h4>Aiguillette des Posettes</h4><span class="lvl l-mod">Moderate</span></div>
+<div class="hk-meta"><span>🚡 Col des Montets / Le Tour</span><span>⏱ about 5 h loop</span><span class="kid k-mid">Kids 10+</span></div><p>Panoramic ridge towards Switzerland, wildflowers in July, quieter than Lac Blanc.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- DAY TRIPS -->
+  <section class="sec alt" id="trips">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Beyond the valley</p>
+      <h2 class="section-title reveal">Day trips from <em>Chamonix</em></h2>
+      <p class="sec-lead reveal">Three countries in an hour. Times are by car in normal traffic; add time on winter weekends. From November to March, winter tyres or chains are compulsory on mountain roads.</p>
+      <div class="t-list reveal">
+<div class="t-row"><div class="t-time">🚗 30–35 min</div><div><h4>Courmayeur &amp; Skyway (Italy)</h4><p>Through the Mont Blanc tunnel (toll). Italian lunch, pedestrian centre, Skyway. Tunnel: night closures possible; long autumn closures planned again in 2027 and 2028.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 30–40 min</div><div><h4>Saint-Gervais &amp; Megève</h4><p>Thermal baths, Tramway du Mont-Blanc, and the chic village of Megève.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 25 min</div><div><h4>Lac de Passy</h4><p>Mountain lake with beach, mini golf, go-karts and a view of Mont Blanc.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 40 min</div><div><h4>Pré-Saint-Didier thermal baths (Italy)</h4><p>Outdoor hot pools facing the mountains — magic in winter.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 45 min</div><div><h4>Emosson Dam &amp; Vallorcine (Switzerland)</h4><p>Huge dam with turquoise lake, dinosaur footprints, exhibitions (summer).</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 50 min</div><div><h4>Martigny (Switzerland)</h4><p>Fondation Gianadda art museum and Roman ruins.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 1 h</div><div><h4>Aosta (Italy)</h4><p>Roman town, wine bars and fontina cheese.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 1 h</div><div><h4>Geneva</h4><p>The lake, the Jet d&#x27;Eau, old town, chocolate. Also reachable by train via Saint-Gervais (~2 h).</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 1 h 15</div><div><h4>Annecy</h4><p>The “Venice of the Alps”: canals, old town, castle and one of the cleanest lakes in Europe. Full day.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 1 h 30</div><div><h4>Yvoire &amp; Lake Geneva</h4><p>Flower-filled medieval village on the lake.</p></div><span class="kid k-all">👶 All ages</span></div>
+<div class="t-row"><div class="t-time">🚗 1 h 30</div><div><h4>Montreux</h4><p>Lakeside promenade and Château de Chillon.</p></div><span class="kid k-all">👶 All ages</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="sec" id="history">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Story</p>
+      <h2 class="section-title reveal">Mont Blanc from the <em>Chamonix side</em></h2>
+      <p class="sec-lead reveal">A farming village reachable only by mule tracks became the birthplace of mountaineering. On Place Balmat, the statue of Balmat pointing the summit out to de Saussure — with Dr Paccard's statue nearby — tells the story.</p>
+      <div class="tl reveal">
+<div class="tl-item"><div class="tl-year">1760</div><div><h4>A prize for the summit</h4><p>Geneva naturalist Horace-Bénédict de Saussure offers a reward to whoever first reaches the top of Mont Blanc.</p></div></div>
+<div class="tl-item"><div class="tl-year">1786</div><div><h4>First ascent</h4><p>On 8 August, at 6:23 pm, two men from Chamonix — doctor Michel-Gabriel Paccard and crystal hunter Jacques Balmat — reach the summit. Modern mountaineering is born.</p></div></div>
+<div class="tl-item"><div class="tl-year">1787</div><div><h4>De Saussure follows</h4><p>Guided by Balmat, Saussure climbs with a large team and takes scientific measurements at the top.</p></div></div>
+<div class="tl-item"><div class="tl-year">1808</div><div><h4>First woman</h4><p>Marie Paradis, a young woman from Chamonix, reaches the summit.</p></div></div>
+<div class="tl-item"><div class="tl-year">1821</div><div><h4>Compagnie des Guides</h4><p>The guides&#x27; company is founded — today still the oldest and largest in the world.</p></div></div>
+<div class="tl-item"><div class="tl-year">1838</div><div><h4>Henriette d&#x27;Angeville</h4><p>The second woman on top, and the first to plan and lead her own ascent.</p></div></div>
+<div class="tl-item"><div class="tl-year">1908</div><div><h4>The Montenvers train</h4><p>The red cog railway reaches the Mer de Glace and opens the glacier to everyone.</p></div></div>
+<div class="tl-item"><div class="tl-year">1924</div><div><h4>First Winter Olympics</h4><p>Chamonix hosts the very first Winter Olympic Games.</p></div></div>
+<div class="tl-item"><div class="tl-year">1955</div><div><h4>Aiguille du Midi cable car</h4><p>A feat of engineering lifts visitors to 3,842 m.</p></div></div>
+<div class="tl-item"><div class="tl-year">1965</div><div><h4>Mont Blanc tunnel</h4><p>11.6 km under the massif link Chamonix to Courmayeur in Italy.</p></div></div>
+<div class="tl-item"><div class="tl-year">2024</div><div><h4>New Mer de Glace gondola</h4><p>A new lift replaces hundreds of steps to reach the shrinking glacier.</p></div></div>
+<div class="tl-item"><div class="tl-year">2026</div><div><h4>New Mont Blanc Museum</h4><p>A new museum in Chamonix tells the story of the mountain and its people.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICAL -->
+  <section class="sec alt" id="info">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Practical</p>
+      <h2 class="section-title reveal">Before you <em>go</em></h2>
+      <div class="info-grid reveal">
+        <div class="info-card"><span class="ic">✈️</span><h4>Getting here</h4>Geneva airport is about 1 hour by car (82 km) or shuttle. By train, the Mont-Blanc Express runs from Saint-Gervais (Le Fayet) through the valley.</div>
+        <div class="info-card"><span class="ic">🚌</span><h4>Getting around</h4>Valley buses and trains link Servoz, Les Houches, Chamonix, Argentière and Vallorcine. With the Carte d'Hôte they're free. Parking in town is paid.</div>
+        <div class="info-card"><span class="ic">🎟️</span><h4>Passes</h4>“Chamonix Le Pass” for skiing; Mont Blanc Unlimited adds the Aiguille du Midi, Montenvers and more. Under 5s free.</div>
+        <div class="info-card"><span class="ic">🆘</span><h4>Safety</h4>Emergency: <strong>112</strong>. Mountain conditions: Office de Haute Montagne <a href="tel:+33450532208">+33 4 50 53 22 08</a>. Never go on a glacier without a guide.</div>
+      </div>
+      <p class="note-box">Official sources: <a href="https://en.chamonix.com" target="_blank" rel="noopener">Chamonix valley tourist office</a> for lift status, events and the snow report.</p>
     </div>
   </section>
 
@@ -1252,51 +1876,20 @@
   <section class="contact-section" id="contact">
     <div class="contact-grid reveal">
       <div class="contact-left">
-        <p class="section-eyebrow">Get in Touch</p>
-        <h2>Let's build something<br><em>great together</em></h2>
-        <p>Are you a hotel, restaurant, brand or guide in Chamonix? We'd love to collaborate. Reach out and let's talk about how we can work together.</p>
+        <p class="section-eyebrow">Work with us</p>
+        <h2>Are you a hotel, restaurant<br><em>or guide in Chamonix?</em></h2>
+        <p>Missing from the list, changed your hours, or want to be featured on our Instagram? Write to us and we'll update the guide.</p>
         <div class="contact-info">
-          <div class="contact-info-item">
-            <span>✉️</span>
-            <a href="mailto:moot23x@gmail.com">moot23x@gmail.com</a>
-          </div>
-          <div class="contact-info-item">
-            <span>📸</span>
-            <a href="https://instagram.com/visitchamonix" target="_blank">@visitchamonix</a>
-          </div>
-          <div class="contact-info-item">
-            <span>📍</span>
-            <span>Chamonix Mont Blanc, France</span>
-          </div>
+          <div class="contact-info-item"><span>✉️</span><a href="mailto:moot23x@gmail.com?subject=Visit%20Chamonix%20Mont%20Blanc">moot23x@gmail.com</a></div>
+          <div class="contact-info-item"><span>📸</span><a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener">@visitchamonix</a></div>
+          <div class="contact-info-item"><span>📍</span><span>Chamonix Mont Blanc, France</span></div>
         </div>
       </div>
-      <div class="contact-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label>Name</label>
-            <input type="text" placeholder="Your name" />
-          </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>I'm a...</label>
-          <select>
-            <option>Hotel / Accommodation</option>
-            <option>Restaurant / Bar</option>
-            <option>Sports / Adventure brand</option>
-            <option>Outdoor guide</option>
-            <option>Traveller / Visitor</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea rows="4" placeholder="Tell us about your project..."></textarea>
-        </div>
-        <button class="btn btn-dark" onclick="alert('Thanks! We will get back to you soon 🏔️')">Send Message →</button>
+      <div class="why-features">
+        <div class="why-feature"><div class="why-feature-icon">🗺️</div><h3>Local knowledge</h3><p>Real recommendations, checked season by season.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">📸</div><h3>Visual content</h3><p>Photos and reels that inspire people to come.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">🤝</div><h3>Partnerships</h3><p>We connect places in the valley with the right travellers.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">🏔️</div><h3>All seasons</h3><p>Winter, summer and everything in between.</p></div>
       </div>
     </div>
   </section>
@@ -1306,60 +1899,57 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: white;">Visit Chamonix<br><em style="font-size:0.9rem; color: var(--glacier);">Mont Blanc</em></div>
-        <p>Your trusted reference for hotels, restaurants, sports and experiences in Chamonix Mont Blanc.</p>
+        <p>An independent guide to hotels, restaurants, activities and experiences in the Chamonix Mont Blanc valley.</p>
       </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#">Mountains & Hikes</a></li>
-          <li><a href="#">Ski & Winter Sports</a></li>
-          <li><a href="#">Summer Adventures</a></li>
-          <li><a href="#">Trail Running</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Stay & Eat</h4>
-        <ul>
-          <li><a href="#">Hotels & Chalets</a></li>
-          <li><a href="#">Restaurants</a></li>
-          <li><a href="#">Bars & Apres Ski</a></li>
-          <li><a href="#">Shopping</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>About</h4>
-        <ul>
-          <li><a href="#">Our Story</a></li>
-          <li><a href="#">Work with Us</a></li>
-          <li><a href="https://instagram.com/visitchamonix" target="_blank">Instagram</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
+      <div class="footer-col"><h4>Stay & Eat</h4><ul>
+        <li><a href="#stay">Hotels</a></li><li><a href="#bnb">B&Bs & gîtes</a></li><li><a href="#eat">Restaurants</a></li><li><a href="#eat">Quick eats</a></li></ul></div>
+      <div class="footer-col"><h4>Explore</h4><ul>
+        <li><a href="#do">Winter & summer</a></li><li><a href="#iconic">Aiguille du Midi & Mer de Glace</a></li><li><a href="#hikes">Hikes</a></li><li><a href="#trips">Day trips</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul>
+        <li><a href="#history">History of Mont Blanc</a></li><li><a href="#kids">With kids</a></li><li><a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener">Instagram</a></li><li><a href="#contact">Contact</a></li></ul></div>
     </div>
+    <p class="disclaimer">Visit Chamonix Mont Blanc is an independent guide, not the official tourist office. Information checked in December 2026; prices, opening dates and hours change with the season and weather — always confirm with the venue or <a href="https://en.chamonix.com" target="_blank" rel="noopener" style="color:var(--glacier)">chamonix.com</a> before you go.</p>
     <div class="footer-bottom">
-      <p>© 2026 Visit Chamonix Mont Blanc · All rights reserved</p>
+      <p>© 2026 Visit Chamonix Mont Blanc</p>
       <div class="footer-socials">
-        <a href="https://instagram.com/visitchamonix" target="_blank">📸</a>
-        <a href="mailto:moot23x@gmail.com">✉️</a>
+        <a href="https://instagram.com/visitchamonix" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+        <a href="mailto:moot23x@gmail.com" aria-label="Email">✉️</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Nav scroll effect
+    // Nav: scroll style + mobile menu
     const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 50);
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+    const links = document.getElementById('navLinks');
+    document.getElementById('navToggle').addEventListener('click', () => {
+      links.classList.toggle('open'); nav.classList.toggle('menu-open');
     });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open'); nav.classList.remove('menu-open');
+    }));
 
     // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // Hotels: filter by area
+    document.querySelectorAll('#areaChips .chip').forEach(ch => ch.addEventListener('click', () => {
+      document.querySelectorAll('#areaChips .chip').forEach(c => c.classList.remove('on'));
+      ch.classList.add('on');
+      const a = ch.dataset.area;
+      document.querySelectorAll('#hotelGrid .h-card').forEach(h => h.hidden = !(a === 'all' || h.dataset.area === a));
+    }));
+
+    // Seasons: open the current season automatically
+    function season(s) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.season === s));
+      document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== s);
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => season(t.dataset.season)));
+    const m = new Date().getMonth(); // 0 = Jan
+    season(m >= 4 && m <= 9 ? 'summer' : 'winter');
   </script>
 
 </body>

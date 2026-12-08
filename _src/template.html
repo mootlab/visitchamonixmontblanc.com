@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Chamonix Mont Blanc — Hotels, Restaurants, Things to Do & Hikes</title>
+  <meta name="description" content="Free guide to Chamonix Mont Blanc: hotels, B&Bs, where to eat, winter and summer activities, hikes, day trips, things to do with kids and the history of Mont Blanc." />
+  <meta property="og:title" content="Visit Chamonix Mont Blanc" />
+  <meta property="og:description" content="Hotels, B&Bs, restaurants, activities, hikes and day trips — the free guide to Chamonix Mont Blanc." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏔️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --white:    #ffffff;
+      --off:      #f7f5f0;
+      --cream:    #ede9e0;
+      --sand:     #d4cfc4;
+      --warm:     #8a7968;
+      --dark:     #1c1a17;
+      --alpine:   #2a4a3e;
+      --sky:      #4a7fa5;
+      --glacier:  #a8c5d8;
+      --gold:     #c9a84c;
+      --blush:    #e8d5c4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-logo-top {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--sky); }
+
+    .nav-cta {
+      background: var(--alpine);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 500 !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover { background: var(--sky) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        #e8f0f5 0%,
+        #d4e4ef 25%,
+        #c5d8e8 50%,
+        #b8cfd8 75%,
+        #a8bfc8 100%
+      );
+    }
+
+    /* geometric mountain illustration */
+    .hero-illustration {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 0 3rem 5rem;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--alpine);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-title span {
+      display: block;
+      font-style: italic;
+      color: var(--alpine);
+    }
+
+    .hero-title .small {
+      font-size: 0.45em;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm);
+      display: block;
+      margin-bottom: 0.3em;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--warm);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: var(--alpine);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      color: var(--dark);
+      border: 1px solid rgba(28,26,23,0.15);
+    }
+
+    .btn-ghost:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* floating stats */
+    .hero-stats {
+      position: absolute;
+      right: 3rem;
+      bottom: 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.2s;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-pill-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .stat-pill-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-top: 0.2rem;
+    }
+
+    /* scroll indicator */
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm);
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.5s;
+    }
+
+    .scroll-down-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--warm), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.3); }
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 5rem 3rem;
+      background: var(--off);
+    }
+
+    .categories-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--alpine);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--dark);
+      display: block;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--glacier);
+      box-shadow: 0 12px 40px rgba(74,127,165,0.12);
+    }
+
+    .cat-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .cat-desc {
+      font-size: 0.75rem;
+      color: var(--warm);
+      line-height: 1.4;
+    }
+
+    /* ── FEATURED ── */
+    .featured {
+      padding: 5rem 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+
+    .link-more {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--sky);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.3s;
+    }
+
+    .link-more:hover { gap: 0.6rem; }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .exp-card:hover { transform: scale(1.02); }
+
+    .exp-card-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card:first-child .exp-card-img {
+      aspect-ratio: 4/5;
+    }
+
+    .exp-gradient {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .exp-card:nth-child(1) .exp-gradient { background: linear-gradient(160deg, #a8d4c8 0%, #5a9e8a 40%, #2a5a48 100%); }
+    .exp-card:nth-child(2) .exp-gradient { background: linear-gradient(160deg, #c8d8e8 0%, #6a9abf 40%, #2a5a7a 100%); }
+    .exp-card:nth-child(3) .exp-gradient { background: linear-gradient(160deg, #e8d4c8 0%, #c89878 40%, #8a5840 100%); }
+
+    .exp-icon-large {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 5rem;
+      opacity: 0.3;
+    }
+
+    .exp-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+      color: var(--white);
+    }
+
+    .exp-tag {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .exp-card:first-child .exp-title { font-size: 1.8rem; }
+
+    /* ── INSTAGRAM ── */
+    .instagram-section {
+      padding: 5rem 3rem;
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .instagram-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .instagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .instagram-header .section-eyebrow { color: var(--glacier); }
+    .instagram-header .section-title { color: var(--white); margin-bottom: 0; }
+    .instagram-header .section-title em { color: var(--glacier); }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .ig-tile {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .ig-tile:hover { transform: scale(1.04); }
+
+    .ig-tile:nth-child(1) { background: linear-gradient(135deg, #a8d4c8, #2a5a48); }
+    .ig-tile:nth-child(2) { background: linear-gradient(135deg, #c8d8e8, #2a5a7a); }
+    .ig-tile:nth-child(3) { background: linear-gradient(135deg, #e8e0c8, #8a7040); }
+    .ig-tile:nth-child(4) { background: linear-gradient(135deg, #d8c8e8, #5a3a8a); }
+    .ig-tile:nth-child(5) { background: linear-gradient(135deg, #e8c8c8, #8a3a3a); }
+
+    .ig-tile-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.5rem;
+      opacity: 0.4;
+    }
+
+    .ig-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+      font-size: 1.5rem;
+      opacity: 0;
+    }
+
+    .ig-tile:hover .ig-tile-overlay {
+      background: rgba(0,0,0,0.3);
+      opacity: 1;
+    }
+
+    .ig-cta {
+      text-align: center;
+    }
+
+    .ig-handle {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .ig-desc {
+      font-size: 0.9rem;
+      color: var(--sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    .btn-white:hover {
+      background: var(--glacier);
+      transform: translateY(-2px);
+    }
+
+    /* ── WHY US ── */
+    .why-section {
+      padding: 5rem 3rem;
+      background: var(--off);
+    }
+
+    .why-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .why-text p {
+      font-size: 1rem;
+      color: var(--warm);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .why-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .why-feature {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--cream);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .why-feature:hover {
+      border-color: var(--glacier);
+      transform: translateY(-4px);
+    }
+
+    .why-feature-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+
+    .why-feature h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .why-feature p {
+      font-size: 0.8rem;
+      color: var(--warm);
+      line-height: 1.5;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 5rem 3rem;
+      background: linear-gradient(135deg, var(--alpine) 0%, var(--sky) 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .newsletter h2 em { font-style: italic; }
+
+    .newsletter p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 100px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--white);
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.6); }
+
+    .newsletter-form button {
+      background: var(--white);
+      color: var(--alpine);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      margin: 0.3rem;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .newsletter-form button:hover { background: var(--glacier); }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 5rem 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-left h2 em { font-style: italic; color: var(--alpine); }
+
+    .contact-left p {
+      font-size: 1rem;
+      color: var(--warm);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-info-item span:first-child { font-size: 1.2rem; }
+    .contact-info-item a { color: var(--sky); text-decoration: none; }
+    .contact-info-item a:hover { color: var(--alpine); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--off);
+      border: 1px solid var(--cream);
+      border-radius: 10px;
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.8rem 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--sky); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--sand);
+      line-height: 1.7;
+      margin-top: 0.8rem;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--warm);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--warm);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .footer-socials a:hover { background: var(--sky); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+      .experience-grid { grid-template-columns: 1fr 1fr; }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 1.5rem 4rem; }
+      .hero-stats { display: none; }
+      .categories, .featured, .why-section, .newsletter, .contact-section { padding: 3rem 1.5rem; }
+      .instagram-section { padding: 3rem 1.5rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .experience-grid { grid-template-columns: 1fr; }
+      .ig-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+
+    /* ── GUIDE SECTIONS (2026 static guide) ── */
+    .sec { padding: 5.5rem 3rem; }
+    .sec.alt { background: var(--off); }
+    .sec-inner { max-width: 1300px; margin: 0 auto; }
+    .sec-lead { font-size: 1rem; color: var(--warm); line-height: 1.8; max-width: 760px; margin: -1.8rem 0 2.5rem; }
+    .muted { color: var(--warm); }
+    .small { font-size: 0.8rem; color: var(--warm); line-height: 1.5; }
+    .sub-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin: 3rem 0 1.2rem; }
+    .sub-title em { font-style: italic; color: var(--alpine); }
+    .sub-title .pill { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; background: var(--cream); color: var(--alpine); padding: .3rem .7rem; border-radius: 100px; vertical-align: middle; margin-left: .5rem; }
+    .card-link { display: inline-block; margin-top: .7rem; font-size: .78rem; font-weight: 500; color: var(--sky); text-decoration: none; }
+    .card-link:hover { color: var(--alpine); }
+    .btn.sm { padding: .6rem 1.1rem; font-size: .78rem; }
+
+    /* nav mobile */
+    .nav-toggle { display: none; background: none; border: 1px solid var(--sand); border-radius: 100px; padding: .45rem .9rem; font: 500 .8rem 'DM Sans', sans-serif; color: var(--dark); cursor: pointer; }
+    .nav-links a.nav-ig { color: var(--alpine); font-weight: 500; }
+
+    /* season badge in hero */
+    .hero-badge.season::before { background: var(--sky); }
+
+    /* instagram profile card */
+    .ig-profile { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 24px; padding: 2rem 2.2rem; margin-bottom: 2.5rem; }
+    .ig-avatar { width: 96px; height: 96px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34); }
+    .ig-avatar span { display: flex; width: 100%; height: 100%; border-radius: 50%; background: var(--alpine); align-items: center; justify-content: center; font-size: 2.6rem; border: 3px solid var(--dark); }
+    .ig-name { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; }
+    .ig-name small { display: block; font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 400; color: var(--glacier); letter-spacing: .02em; margin-top: .2rem; }
+    .ig-bio { font-size: .92rem; color: var(--sand); line-height: 1.7; margin-top: .8rem; max-width: 620px; }
+    .ig-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .9rem; }
+    .ig-tags span { font-size: .72rem; color: var(--glacier); border: 1px solid rgba(168,197,216,.35); padding: .25rem .7rem; border-radius: 100px; }
+    .ig-tile-label { position: absolute; left: .8rem; bottom: .7rem; font-size: .7rem; font-weight: 500; color: #fff; letter-spacing: .05em; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+
+    /* chips */
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.8rem; }
+    .chip { border: 1px solid var(--sand); background: var(--white); color: var(--dark); border-radius: 100px; padding: .5rem 1rem; font: 400 .8rem 'DM Sans', sans-serif; cursor: pointer; transition: all .2s; }
+    .chip:hover { border-color: var(--sky); }
+    .chip.on { background: var(--alpine); border-color: var(--alpine); color: var(--white); }
+
+    /* hotels */
+    .h-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
+    .h-card { background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem 1.3rem 1.1rem; display: flex; flex-direction: column; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .h-card:hover { border-color: var(--glacier); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(74,127,165,.1); }
+    .h-card[hidden] { display: none; }
+    .h-top { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+    .h-top h4, .d-card h4, .q-col h4, .a-card h4, .i-card h4, .hk-card h4, .t-row h4, .tl-item h4, .info-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+    .stars { color: var(--gold); font-size: .8rem; letter-spacing: .05em; white-space: nowrap; }
+    .h-area { font-size: .75rem; color: var(--sky); margin: .35rem 0 .5rem; }
+    .h-note { font-size: .83rem; color: var(--warm); line-height: 1.5; flex: 1; }
+    .h-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--cream); font-size: .78rem; }
+    .h-foot a { color: var(--sky); text-decoration: none; font-weight: 500; margin-left: auto; }
+    .price { font-weight: 500; color: var(--alpine); }
+    .note-box { margin-top: 1.5rem; font-size: .8rem; color: var(--warm); background: var(--off); border-radius: 12px; padding: 1rem 1.2rem; line-height: 1.6; }
+    .sec.alt .note-box { background: var(--white); }
+
+    /* b&b */
+    .b-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .b-box { background: var(--white); border-radius: 20px; padding: 1.6rem 1.8rem; border: 1px solid var(--cream); }
+    .b-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .b-row { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--cream); font-size: .88rem; }
+    .b-row:last-child { border-bottom: none; }
+    .b-row a { color: var(--sky); text-decoration: none; font-size: .78rem; font-weight: 500; white-space: nowrap; }
+    .tag-off { font-size: .62rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--alpine); background: #e3eee9; padding: .15rem .5rem; border-radius: 100px; margin-left: .3rem; }
+    .b-search { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+
+    /* dining */
+    .d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .d-card { background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem; font-size: .85rem; color: var(--dark); line-height: 1.55; }
+    .d-card p { margin-top: .3rem; }
+    .d-card .h-area { margin: .3rem 0 .2rem; }
+    .hours { font-size: .78rem; font-weight: 500; color: var(--alpine); margin-top: .6rem !important; }
+    .hours.muted { font-weight: 400; color: var(--warm); }
+    .price-band { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: .75rem; font-weight: 500; color: var(--gold); margin-left: .4rem; letter-spacing: .1em; }
+    .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.2rem; }
+    .q-col { background: var(--white); border-radius: 18px; padding: 1.4rem 1.5rem; border: 1px solid var(--cream); }
+    .q-col h4 { margin-bottom: .6rem; }
+    .q-col ul { list-style: none; }
+    .q-col li { padding: .55rem 0; border-bottom: 1px dashed var(--cream); font-size: .86rem; line-height: 1.4; }
+    .q-col li:last-child { border-bottom: none; }
+    .q-col li a { color: var(--dark); text-decoration: none; }
+    .q-col li a:hover strong { color: var(--sky); }
+
+    /* season tabs + activities */
+    .tabs { display: inline-flex; background: var(--cream); border-radius: 100px; padding: .3rem; margin-bottom: 2rem; }
+    .tab { border: none; background: none; font: 500 .85rem 'DM Sans', sans-serif; padding: .7rem 1.4rem; border-radius: 100px; cursor: pointer; color: var(--warm); }
+    .tab.on { background: var(--white); color: var(--dark); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .panel[hidden] { display: none; }
+    .a-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem; }
+    .a-card { display: flex; gap: 1rem; background: var(--white); border: 1px solid var(--cream); border-radius: 16px; padding: 1.3rem; font-size: .85rem; line-height: 1.6; color: var(--dark); }
+    .a-icon { font-size: 1.8rem; line-height: 1; }
+    .a-head { display: flex; justify-content: space-between; gap: .6rem; align-items: flex-start; margin-bottom: .3rem; }
+    .kid { flex-shrink: 0; font-size: .68rem; font-weight: 500; padding: .22rem .6rem; border-radius: 100px; white-space: nowrap; }
+    .k-all { background: #e3eee9; color: var(--alpine); }
+    .k-ok { background: #e6f0f6; color: var(--sky); }
+    .k-mid { background: #f6efdc; color: #8a6d1f; }
+    .k-no { background: #f3e3dd; color: #8a3a2a; }
+    .legend { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: .78rem; color: var(--warm); margin-bottom: 1.5rem; }
+
+    /* iconic */
+    .i-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .i-card { position: relative; border-radius: 20px; padding: 1.6rem; color: var(--white); font-size: .85rem; line-height: 1.6; overflow: hidden; }
+    .i-card:nth-child(6n+1) { background: linear-gradient(160deg, #6a9abf 0%, #2a5a7a 100%); }
+    .i-card:nth-child(6n+2) { background: linear-gradient(160deg, #5a9e8a 0%, #2a5a48 100%); }
+    .i-card:nth-child(6n+3) { background: linear-gradient(160deg, #8aa4c0 0%, #3a4a6a 100%); }
+    .i-card:nth-child(6n+4) { background: linear-gradient(160deg, #c89878 0%, #8a5840 100%); }
+    .i-card:nth-child(6n+5) { background: linear-gradient(160deg, #9a7a9a 0%, #4a3a5a 100%); }
+    .i-card:nth-child(6n+6) { background: linear-gradient(160deg, #7aa08a 0%, #3a5a4a 100%); }
+    .i-alt { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; opacity: .16; position: absolute; right: 1.2rem; bottom: .2rem; pointer-events: none; }
+    .i-card > *:not(.i-alt) { position: relative; }
+    .i-card h4 { font-size: 1.35rem !important; margin-bottom: .4rem; }
+    .i-kids { font-size: .75rem; font-weight: 500; background: rgba(255,255,255,.18); display: inline-block; padding: .25rem .7rem; border-radius: 100px; margin-bottom: .8rem; }
+    .i-card .card-link { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* kids */
+    .kids-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: start; }
+    .kids-list { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .kid-item { background: var(--white); border-radius: 14px; padding: 1rem 1.1rem; border: 1px solid var(--cream); font-size: .83rem; line-height: 1.5; }
+    .kid-item strong { display: block; font-family: 'Playfair Display', serif; font-size: .98rem; margin-bottom: .2rem; }
+    .kid-item .kid { margin-top: .5rem; display: inline-block; }
+    .tips { background: var(--alpine); color: var(--white); border-radius: 20px; padding: 1.8rem; }
+    .tips h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1rem; }
+    .tips li { font-size: .86rem; line-height: 1.6; margin: 0 0 .8rem 1.1rem; color: #e6efe9; }
+
+    /* hikes */
+    .hk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+    .hk-card { background: var(--white); border-radius: 16px; padding: 1.3rem; border: 1px solid var(--cream); font-size: .85rem; line-height: 1.6; }
+    .hk-top { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+    .hk-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; font-size: .75rem; color: var(--warm); margin: .5rem 0 .6rem; }
+    .lvl { font-size: .66rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 100px; }
+    .l-easy { background: #e3eee9; color: var(--alpine); }
+    .l-mod { background: #f6efdc; color: #8a6d1f; }
+    .l-hard { background: #f3e3dd; color: #8a3a2a; }
+
+    /* trips */
+    .t-list { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 2rem; }
+    .t-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 1rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--cream); font-size: .85rem; line-height: 1.55; }
+    .t-row p { color: var(--warm); margin-top: .2rem; }
+    .t-time { font-weight: 500; color: var(--alpine); font-size: .82rem; }
+
+    /* history */
+    .tl { position: relative; max-width: 860px; }
+    .tl::before { content: ''; position: absolute; left: 74px; top: .4rem; bottom: .4rem; width: 1px; background: var(--sand); }
+    .tl-item { display: grid; grid-template-columns: 60px 1fr; gap: 2.2rem; padding: .9rem 0; position: relative; font-size: .9rem; line-height: 1.65; }
+    .tl-item::before { content: ''; position: absolute; left: 70px; top: 1.35rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .tl-year { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--alpine); padding-top: .1rem; }
+    .tl-item p { color: var(--warm); }
+
+    /* practical */
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .info-card { background: var(--white); border-radius: 16px; padding: 1.4rem; border: 1px solid var(--cream); font-size: .84rem; line-height: 1.65; }
+    .info-card h4 { margin-bottom: .5rem; }
+    .info-card .ic { font-size: 1.6rem; display: block; margin-bottom: .6rem; }
+    .info-card a { color: var(--sky); }
+
+    .disclaimer { max-width: 1300px; margin: 0 auto 2rem; font-size: .75rem; color: var(--warm); line-height: 1.6; }
+
+    @media (max-width: 1024px) {
+      .i-grid { grid-template-columns: 1fr 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .kids-wrap, .b-wrap { grid-template-columns: 1fr; }
+      .t-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sec { padding: 3.5rem 1.5rem; }
+      .nav-toggle { display: inline-block; }
+      .nav-links.open { display: flex; flex-direction: column; gap: 1.1rem; position: absolute; top: 100%; left: 0; right: 0; background: rgba(255,255,255,.98); padding: 1.5rem; border-bottom: 1px solid var(--cream); }
+      nav.menu-open { background: #fff; }
+      .ig-profile { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .ig-tags { justify-content: center; }
+      .a-grid, .hk-grid { grid-template-columns: 1fr; }
+      .i-grid, .info-grid, .kids-list { grid-template-columns: 1fr; }
+      .t-row { grid-template-columns: 1fr; gap: .3rem; }
+      .tl::before { left: 54px; }
+      .tl-item { grid-template-columns: 44px 1fr; gap: 1.6rem; }
+      .tl-item::before { left: 50px; }
+      .tabs { display: flex; }
+      .hero-content { background: linear-gradient(to top, rgba(255,255,255,.82) 55%, rgba(255,255,255,0)); padding-top: 3rem; }
+      .hero-sub { color: #5a4e42; }
+      .ig-grid .ig-tile:nth-child(5) { display: none; }
+      .tab { flex: 1; padding: .7rem .6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#home">
+      <span class="nav-logo-top">Visit</span>
+      <span class="nav-logo-main">Chamonix Mont Blanc</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">Menu ☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#stay">Stay</a></li>
+      <li><a href="#eat">Eat</a></li>
+      <li><a href="#do">Things to do</a></li>
+      <li><a href="#kids">With kids</a></li>
+      <li><a href="#hikes">Hikes</a></li>
+      <li><a href="#trips">Day trips</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="{{IG}}" target="_blank" rel="noopener" class="nav-cta">📸 Follow us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-illustration">
+      <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#d4e8f5" stop-opacity="0.6"/>
+          </linearGradient>
+          <linearGradient id="rockGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a9aaa"/>
+            <stop offset="100%" stop-color="#5a6a7a"/>
+          </linearGradient>
+          <linearGradient id="forestGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a7a5a"/>
+            <stop offset="100%" stop-color="#2a4a38"/>
+          </linearGradient>
+        </defs>
+        <polygon points="200,600 400,200 600,600" fill="#c8d8e8" opacity="0.5"/>
+        <polygon points="500,600 750,150 1000,600" fill="#b8ccd8" opacity="0.6"/>
+        <polygon points="900,600 1100,250 1300,600" fill="#c0d0dc" opacity="0.5"/>
+        <polygon points="580,580 720,80 860,580" fill="url(#rockGrad)"/>
+        <polygon points="640,300 720,80 800,300 760,280 720,150 680,280" fill="url(#snowGrad)"/>
+        <polygon points="300,600 450,180 600,600" fill="#7a8a9a" opacity="0.8"/>
+        <polygon points="370,350 450,180 530,350 500,330 450,230 400,330" fill="white" opacity="0.7"/>
+        <polygon points="840,600 980,220 1120,600" fill="#8a9aaa" opacity="0.75"/>
+        <polygon points="910,370 980,220 1050,370 1020,350 980,270 940,350" fill="white" opacity="0.65"/>
+        <path d="M650,350 Q720,400 790,350 Q770,450 750,500 Q720,520 690,500 Q670,450 650,350Z" fill="white" opacity="0.4"/>
+        <path d="M0,900 Q100,750 200,800 Q300,750 400,780 Q500,750 600,800 Q660,780 680,600 Q700,780 720,800 Q800,760 900,790 Q1000,760 1100,790 Q1200,760 1300,780 Q1380,760 1440,800 L1440,900Z" fill="url(#forestGrad)"/>
+        <path d="M0,900 Q200,860 400,875 Q600,890 800,865 Q1000,840 1200,870 Q1350,885 1440,865 L1440,900Z" fill="#5a8a4a" opacity="0.6"/>
+        <circle cx="1200" cy="100" r="60" fill="#fff8e0" opacity="0.4"/>
+        <circle cx="1200" cy="100" r="90" fill="#fff8e0" opacity="0.15"/>
+        <circle cx="1200" cy="100" r="120" fill="#fff8e0" opacity="0.08"/>
+        <ellipse cx="300" cy="180" rx="80" ry="25" fill="white" opacity="0.6"/>
+        <ellipse cx="360" cy="165" rx="60" ry="20" fill="white" opacity="0.5"/>
+        <ellipse cx="1100" cy="140" rx="70" ry="22" fill="white" opacity="0.5"/>
+        <ellipse cx="1160" cy="128" rx="50" ry="16" fill="white" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge season">{{SEASON}} · Guide updated {{UPDATED}}</div>
+      <h1 class="hero-title">
+        <span class="small">The free guide to</span>
+        Chamonix<span style="display:block; font-style:italic; color:var(--alpine);">Mont Blanc</span>
+      </h1>
+      <p class="hero-sub">Where to sleep, where to eat tonight, what to do this season, the best hikes, day trips and the story of Mont Blanc — all on one page, with what works for kids.</p>
+      <div class="hero-actions">
+        <a href="#stay" class="btn btn-dark">Plan your trip ↓</a>
+        <a href="{{IG}}" target="_blank" rel="noopener" class="btn btn-ghost">📸 {{IGH}}</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill"><div class="stat-pill-num">4,808 m</div><div class="stat-pill-label">Mont Blanc</div></div>
+      <div class="stat-pill"><div class="stat-pill-num">1786</div><div class="stat-pill-label">First ascent</div></div>
+      <div class="stat-pill"><div class="stat-pill-num">1924</div><div class="stat-pill-label">1st Winter Olympics</div></div>
+    </div>
+
+    <div class="scroll-down"><div class="scroll-down-line"></div><span>Scroll</span></div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="instagram-section" id="instagram">
+    <div class="instagram-inner">
+      <div class="ig-profile reveal">
+        <div class="ig-avatar"><span>🏔️</span></div>
+        <div>
+          <div class="ig-name">{{IGH}}<small>Visit Chamonix Mont Blanc · Travel guide</small></div>
+          <p class="ig-bio">Every day, the best of Chamonix and the Mont Blanc valley: snow and lift updates, hidden trails, where to eat, sunsets over the Aiguilles and the people who make this valley special. Follow us and tag your photos — we share our favourites.</p>
+          <div class="ig-tags"><span>#visitchamonix</span><span>#chamonix</span><span>#montblanc</span><span>#chamonixmontblanc</span></div>
+        </div>
+        <a href="{{IG}}" target="_blank" rel="noopener" class="btn btn-white">Follow on Instagram ↗</a>
+      </div>
+      <div class="ig-grid reveal">
+        <a class="ig-tile" href="{{IG}}" target="_blank" rel="noopener"><div class="ig-tile-icon">🏔️</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Summits</span></a>
+        <a class="ig-tile" href="{{IG}}" target="_blank" rel="noopener"><div class="ig-tile-icon">🎿</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Snow report</span></a>
+        <a class="ig-tile" href="{{IG}}" target="_blank" rel="noopener"><div class="ig-tile-icon">🌅</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Sunsets</span></a>
+        <a class="ig-tile" href="{{IG}}" target="_blank" rel="noopener"><div class="ig-tile-icon">🧀</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Where to eat</span></a>
+        <a class="ig-tile" href="{{IG}}" target="_blank" rel="noopener"><div class="ig-tile-icon">🧗</div><div class="ig-tile-overlay">❤️</div><span class="ig-tile-label">Adventures</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="categories">
+    <div class="categories-inner reveal">
+      <p class="section-eyebrow">What are you looking for?</p>
+      <h2 class="section-title">Everything for your <em>stay</em>,<br>on one page</h2>
+      <div class="cat-grid">
+        <a href="#stay" class="cat-card"><span class="cat-icon">🏨</span><div class="cat-name">Hotels & B&B</div><div class="cat-desc">{{HOTEL_COUNT}} hotels + guesthouses</div></a>
+        <a href="#eat" class="cat-card"><span class="cat-icon">🍽️</span><div class="cat-name">Eat tonight</div><div class="cat-desc">Fine dining to quick pizza</div></a>
+        <a href="#do" class="cat-card"><span class="cat-icon">🎿</span><div class="cat-name">Things to do</div><div class="cat-desc">Winter & summer</div></a>
+        <a href="#kids" class="cat-card"><span class="cat-icon">🧒</span><div class="cat-name">With kids</div><div class="cat-desc">Ages & tips</div></a>
+        <a href="#hikes" class="cat-card"><span class="cat-icon">🥾</span><div class="cat-name">Hikes</div><div class="cat-desc">Easy to epic</div></a>
+        <a href="#trips" class="cat-card"><span class="cat-icon">🚗</span><div class="cat-name">Day trips</div><div class="cat-desc">Annecy, Italy, Swiss</div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAY: HOTELS -->
+  <section class="sec" id="stay">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Stay</p>
+      <h2 class="section-title reveal">Hotels in Chamonix <em>& the valley</em></h2>
+      <p class="sec-lead reveal">{{HOTEL_COUNT}} hotels, all within about 15 minutes of Chamonix — from five-star palaces to budget chalets. Filter by area: the centre is walkable and lively, Les Praz and Argentière are quieter and close to the slopes, Les Houches is cheaper and great for families.</p>
+      <div class="chips reveal" id="areaChips">{{HOTEL_CHIPS}}</div>
+      <div class="h-grid" id="hotelGrid">
+{{HOTELS}}
+      </div>
+      <p class="note-box">★ = official star rating where published. “From” prices are the lowest nightly rates shown on the tourist office booking site in December 2026 and change with dates — tap “Map & website” for the hotel's site, photos and reviews.</p>
+    </div>
+  </section>
+
+  <!-- STAY: B&B -->
+  <section class="sec alt" id="bnb">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Stay like a local</p>
+      <h2 class="section-title reveal">B&Bs, guesthouses <em>& gîtes</em></h2>
+      <p class="sec-lead reveal">Chambres d'hôtes (B&B) and gîtes are run by local families — a warm welcome, breakfast with local products and often the best views. The tourist office keeps an official list; we added well-rated ones found on booking sites.</p>
+      <div class="b-wrap reveal">
+        <div class="b-box"><h3>Official tourist-office list</h3>
+{{BNB_OFF}}
+        </div>
+        <div class="b-box"><h3>Well rated on booking sites</h3>
+{{BNB_OTH}}
+        </div>
+      </div>
+      <div class="b-search reveal">{{BNB_SEARCH}}</div>
+      <p class="note-box">Private rentals on Airbnb change every week, so we link to live searches instead of listing them. Tip: ask your host for the <strong>Carte d'Hôte</strong> (guest card) — it gives free buses and trains in the valley.</p>
+    </div>
+  </section>
+
+  <!-- EAT -->
+  <section class="sec" id="eat">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Eat & drink</p>
+      <h2 class="section-title reveal">Where to eat <em>tonight</em></h2>
+      <p class="sec-lead reveal">From Michelin stars to a burger after skiing. Most restaurants serve lunch around 12:00–14:00 and dinner from 19:00 to about 22:00; in high season (Christmas, February, July–August) book dinner a day or two ahead.</p>
+
+      <h3 class="sub-title reveal">Fine dining & special dinners <span class="price-band">€€€</span></h3>
+      <div class="d-grid reveal">
+{{DINE_FINE}}
+      </div>
+
+      <h3 class="sub-title reveal">Savoyard classics: fondue, raclette, tartiflette <span class="price-band">€€</span></h3>
+      <div class="d-grid reveal">
+{{DINE_SAVOY}}
+      </div>
+
+      <h3 class="sub-title reveal">Quick, casual & cheap eats <span class="price-band">€</span></h3>
+      <div class="q-grid reveal">
+{{DINE_QUICK}}
+      </div>
+      <p class="note-box">Every name links to its map listing, where you'll find today's opening hours, menu and booking. Mountain restaurants on the slopes usually serve lunch only. Families: <strong>Hotel PlanB</strong> (kids' corner, mini bowling), <strong>RockyPop</strong> (playpark, arcade) and <strong>La Folie Douce</strong> are the most kid-friendly places to eat.</p>
+    </div>
+  </section>
+
+  <!-- DO -->
+  <section class="sec alt" id="do">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Things to do</p>
+      <h2 class="section-title reveal">Season by <em>season</em></h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-season="winter" role="tab">❄️ Winter (Dec–Apr)</button>
+        <button class="tab" data-season="summer" role="tab">☀️ Summer (Jun–Sep)</button>
+      </div>
+      <div class="legend">Suitable for: <span class="kid k-all">👶 All ages</span><span class="kid k-ok">Kids 3–5+</span><span class="kid k-mid">Kids 8–12+</span><span class="kid k-no">Adults</span></div>
+      <div class="panel" data-panel="winter"><div class="a-grid">
+{{WINTER}}
+      </div></div>
+      <div class="panel" data-panel="summer"><div class="a-grid">
+{{SUMMER}}
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ICONIC -->
+  <section class="sec" id="iconic">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Must-see</p>
+      <h2 class="section-title reveal">The big <em>excursions</em></h2>
+      <p class="sec-lead reveal">Lifts and trains that take you into the high mountains without being a mountaineer. Most run in winter and summer and close for maintenance in spring and autumn. Check the weather first: if the summits are in cloud, choose another day.</p>
+      <div class="i-grid reveal">
+{{ICONS}}
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS -->
+  <section class="sec alt" id="kids">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Family</p>
+      <h2 class="section-title reveal">Chamonix <em>with kids</em></h2>
+      <div class="kids-wrap reveal">
+        <div class="kids-list">
+          <div class="kid-item"><strong>Paradis des Praz</strong>Stream, horses, playgrounds and ponies, 2.5 km from town. Best for ages 2–7.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Merlet animal park</strong>Chamois, ibex, marmots and deer roaming free at 1,562 m above Les Houches. Summer. Take a rugged buggy.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Planards leisure park & Luge</strong>1.3 km rail coaster all year, plus summer games in town. Kids 3–7 ride with an adult, 8+ alone.<br><span class="kid k-ok">Kids 3+</span></div>
+          <div class="kid-item"><strong>Richard Bozon pool & ice rink</strong>Indoor pool with slide, kids' pool, outdoor 50 m pool in summer, covered ice rink.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Montenvers train & ice cave</strong>Red cog train, a glacier and a cave made of ice: the favourite day out.<br><span class="kid k-ok">Kids 5+</span></div>
+          <div class="kid-item"><strong>Dog sledding</strong>Short family rides through the winter forest with the mushers and their dogs.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Les Gaillands lakes</strong>Picnic, easy walk, tree-top adventure course from 4, climbing rocks.<br><span class="kid k-ok">Kids 4+</span></div>
+          <div class="kid-item"><strong>Ski school & nursery slopes</strong>Piou-Piou clubs on the Planards, Savoy and Vormaine slopes. Under-5s ski free.<br><span class="kid k-ok">Kids 3+</span></div>
+          <div class="kid-item"><strong>Tramway du Mont-Blanc</strong>France's highest rack railway, from Saint-Gervais to the glacier view at Nid d'Aigle.<br><span class="kid k-all">👶 All ages</span></div>
+          <div class="kid-item"><strong>Lac de Passy</strong>Summer beach, mini golf, go-karts, 25 min away.<br><span class="kid k-all">👶 All ages</span></div>
+        </div>
+        <div class="tips">
+          <h3>Good to know with children</h3>
+          <ul>
+            <li><strong>Aiguille du Midi:</strong> not allowed under 3, not recommended under 5. At 3,842 m, headaches are common: go down if a child feels unwell.</li>
+            <li><strong>Panoramic Mont Blanc:</strong> minimum age 4, not for young children.</li>
+            <li>Children under 5 ski free, and most lifts are free under 5.</li>
+            <li>Rafting starts at 7–8, via ferrata needs 1.50 m height, tandem paragliding from 5 with some pilots.</li>
+            <li>Mer de Glace ice cave: a few stairs remain after the gondola — a baby carrier is easier than a stroller.</li>
+            <li>Bad weather? Pool, ice rink, 4D cinema at the Aiguille du Midi base, the new Mont Blanc Museum and the Vox cinema.</li>
+            <li>The Carte d'Hôte (from your hotel or host) gives free valley buses and trains between Servoz and Vallorcine.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIKES -->
+  <section class="sec" id="hikes">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Guide</p>
+      <h2 class="section-title reveal">The classic <em>hikes</em></h2>
+      <p class="sec-lead reveal">Hiking season is mid-June to late September; snow can stay on high trails until July. Lifts save hours of climbing. Before you go, check conditions with the Office de Haute Montagne (+33 4 50 53 22 08), carry water, a jacket and sun cream, and start early.</p>
+      <div class="hk-grid reveal">
+{{HIKES}}
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY TRIPS -->
+  <section class="sec alt" id="trips">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Beyond the valley</p>
+      <h2 class="section-title reveal">Day trips from <em>Chamonix</em></h2>
+      <p class="sec-lead reveal">Three countries in an hour. Times are by car in normal traffic; add time on winter weekends. From November to March, winter tyres or chains are compulsory on mountain roads.</p>
+      <div class="t-list reveal">
+{{TRIPS}}
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="sec" id="history">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Story</p>
+      <h2 class="section-title reveal">Mont Blanc from the <em>Chamonix side</em></h2>
+      <p class="sec-lead reveal">A farming village reachable only by mule tracks became the birthplace of mountaineering. On Place Balmat, the statue of Balmat pointing the summit out to de Saussure — with Dr Paccard's statue nearby — tells the story.</p>
+      <div class="tl reveal">
+{{HISTORY}}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICAL -->
+  <section class="sec alt" id="info">
+    <div class="sec-inner">
+      <p class="section-eyebrow reveal">Practical</p>
+      <h2 class="section-title reveal">Before you <em>go</em></h2>
+      <div class="info-grid reveal">
+        <div class="info-card"><span class="ic">✈️</span><h4>Getting here</h4>Geneva airport is about 1 hour by car (82 km) or shuttle. By train, the Mont-Blanc Express runs from Saint-Gervais (Le Fayet) through the valley.</div>
+        <div class="info-card"><span class="ic">🚌</span><h4>Getting around</h4>Valley buses and trains link Servoz, Les Houches, Chamonix, Argentière and Vallorcine. With the Carte d'Hôte they're free. Parking in town is paid.</div>
+        <div class="info-card"><span class="ic">🎟️</span><h4>Passes</h4>“Chamonix Le Pass” for skiing; Mont Blanc Unlimited adds the Aiguille du Midi, Montenvers and more. Under 5s free.</div>
+        <div class="info-card"><span class="ic">🆘</span><h4>Safety</h4>Emergency: <strong>112</strong>. Mountain conditions: Office de Haute Montagne <a href="tel:+33450532208">+33 4 50 53 22 08</a>. Never go on a glacier without a guide.</div>
+      </div>
+      <p class="note-box">Official sources: <a href="https://en.chamonix.com" target="_blank" rel="noopener">Chamonix valley tourist office</a> for lift status, events and the snow report.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-grid reveal">
+      <div class="contact-left">
+        <p class="section-eyebrow">Work with us</p>
+        <h2>Are you a hotel, restaurant<br><em>or guide in Chamonix?</em></h2>
+        <p>Missing from the list, changed your hours, or want to be featured on our Instagram? Write to us and we'll update the guide.</p>
+        <div class="contact-info">
+          <div class="contact-info-item"><span>✉️</span><a href="mailto:moot23x@gmail.com?subject=Visit%20Chamonix%20Mont%20Blanc">moot23x@gmail.com</a></div>
+          <div class="contact-info-item"><span>📸</span><a href="{{IG}}" target="_blank" rel="noopener">{{IGH}}</a></div>
+          <div class="contact-info-item"><span>📍</span><span>Chamonix Mont Blanc, France</span></div>
+        </div>
+      </div>
+      <div class="why-features">
+        <div class="why-feature"><div class="why-feature-icon">🗺️</div><h3>Local knowledge</h3><p>Real recommendations, checked season by season.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">📸</div><h3>Visual content</h3><p>Photos and reels that inspire people to come.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">🤝</div><h3>Partnerships</h3><p>We connect places in the valley with the right travellers.</p></div>
+        <div class="why-feature"><div class="why-feature-icon">🏔️</div><h3>All seasons</h3><p>Winter, summer and everything in between.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: white;">Visit Chamonix<br><em style="font-size:0.9rem; color: var(--glacier);">Mont Blanc</em></div>
+        <p>An independent guide to hotels, restaurants, activities and experiences in the Chamonix Mont Blanc valley.</p>
+      </div>
+      <div class="footer-col"><h4>Stay & Eat</h4><ul>
+        <li><a href="#stay">Hotels</a></li><li><a href="#bnb">B&Bs & gîtes</a></li><li><a href="#eat">Restaurants</a></li><li><a href="#eat">Quick eats</a></li></ul></div>
+      <div class="footer-col"><h4>Explore</h4><ul>
+        <li><a href="#do">Winter & summer</a></li><li><a href="#iconic">Aiguille du Midi & Mer de Glace</a></li><li><a href="#hikes">Hikes</a></li><li><a href="#trips">Day trips</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul>
+        <li><a href="#history">History of Mont Blanc</a></li><li><a href="#kids">With kids</a></li><li><a href="{{IG}}" target="_blank" rel="noopener">Instagram</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <p class="disclaimer">Visit Chamonix Mont Blanc is an independent guide, not the official tourist office. Information checked in {{UPDATED}}; prices, opening dates and hours change with the season and weather — always confirm with the venue or <a href="https://en.chamonix.com" target="_blank" rel="noopener" style="color:var(--glacier)">chamonix.com</a> before you go.</p>
+    <div class="footer-bottom">
+      <p>© 2026 Visit Chamonix Mont Blanc</p>
+      <div class="footer-socials">
+        <a href="{{IG}}" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+        <a href="mailto:moot23x@gmail.com" aria-label="Email">✉️</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav: scroll style + mobile menu
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+    const links = document.getElementById('navLinks');
+    document.getElementById('navToggle').addEventListener('click', () => {
+      links.classList.toggle('open'); nav.classList.toggle('menu-open');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open'); nav.classList.remove('menu-open');
+    }));
+
+    // Scroll reveal
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Hotels: filter by area
+    document.querySelectorAll('#areaChips .chip').forEach(ch => ch.addEventListener('click', () => {
+      document.querySelectorAll('#areaChips .chip').forEach(c => c.classList.remove('on'));
+      ch.classList.add('on');
+      const a = ch.dataset.area;
+      document.querySelectorAll('#hotelGrid .h-card').forEach(h => h.hidden = !(a === 'all' || h.dataset.area === a));
+    }));
+
+    // Seasons: open the current season automatically
+    function season(s) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.season === s));
+      document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== s);
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => season(t.dataset.season)));
+    const m = new Date().getMonth(); // 0 = Jan
+    season(m >= 4 && m <= 9 ? 'summer' : 'winter');
+  </script>
+
+</body>
+</html>
